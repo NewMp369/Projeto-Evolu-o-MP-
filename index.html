@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10130f">
+  <meta name="description" content="Projeto Evolução — Movimento Verdadeiro. Corpo, mente e espírito.">
+  <title>Projeto Evolução</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Projeto Evolução - início">
+        <span class="brand-symbol">PE</span>
+        <span><small>MOVIMENTO VERDADEIRO</small><b>PROJETO <i>EVOLUÇÃO</i></b></span>
+      </a>
+      <button id="installButton" class="install-button" hidden>Instalar</button>
+    </header>
+
+    <main>
+      <section id="inicio" class="hero">
+        <div class="hero-orbit"></div>
+        <p class="eyebrow" id="dateLabel">SUA JORNADA COMEÇA AQUI</p>
+        <h1>Disciplina.<br><em>Presença.</em><br>Constância.</h1>
+        <p class="hero-subtitle">Corpo forte. Mente disciplinada. Espírito em equilíbrio.</p>
+        <div class="today-progress">
+          <div><span>PROGRESSO DE HOJE</span><strong id="todayPercent">0%</strong></div>
+          <div class="progress"><span id="todayProgressBar"></span></div>
+        </div>
+      </section>
+
+      <nav class="main-nav" aria-label="Navegação">
+        <button class="nav-button active" data-page="hoje">Hoje</button>
+        <button class="nav-button" data-page="corpo">Corpo</button>
+        <button class="nav-button" data-page="mente">Mente</button>
+        <button class="nav-button" data-page="espirito">Espírito</button>
+        <button class="nav-button" data-page="progresso">Progresso</button>
+      </nav>
+
+      <section class="page active" id="page-hoje">
+        <div class="section-head"><div><span class="eyebrow">PLANO DIÁRIO</span><h2>Seu dia, seu ritmo.</h2></div><span class="day-tag" id="dayTag">—</span></div>
+        <div id="dailyPlan" class="daily-plan"></div>
+        <article class="quote-panel"><span class="eyebrow">PRINCÍPIO DO PROJETO</span><p>Menos dispersão.<br><strong>Mais profundidade e execução.</strong></p></article>
+      </section>
+
+      <section class="page" id="page-corpo">
+        <div class="section-head"><div><span class="eyebrow">PILAR 01</span><h2>Corpo</h2></div><span class="number-mark">01</span></div>
+        <p class="lead">Força, massa muscular, explosão, mobilidade e preparação técnica. Técnica antes de intensidade.</p>
+        <div class="safety-note"><b>Segurança e progressão</b><br>Comece conservador. Não faça todas as séries até a falha. Interrompa diante de dor aguda, tontura, falta de ar incomum ou mal-estar. Aumente uma variável por vez e procure orientação presencial para aprender movimentos técnicos.</div>
+        <div id="workoutArea"></div>
+      </section>
+
+      <section class="page" id="page-mente">
+        <div class="section-head"><div><span class="eyebrow">PILAR 02</span><h2>Mente</h2></div><span class="number-mark">02</span></div>
+        <div class="segmented">
+          <button class="segment active" data-mind="emocional">Inteligência emocional</button>
+          <button class="segment" data-mind="disciplina">Disciplina</button>
+          <button class="segment" data-mind="foco">Foco e memória</button>
+        </div>
+        <div id="mindArea"></div>
+      </section>
+
+      <section class="page" id="page-espirito">
+        <div class="section-head"><div><span class="eyebrow">PILAR 03</span><h2>Espírito</h2></div><span class="number-mark">03</span></div>
+        <article class="content-card"><span class="eyebrow">INTENÇÃO E GRATIDÃO</span><h3>Afirmação 3–6–9</h3>
+          <p class="mantra">Agradeço Pelos 100.000$ Na Minha Conta,Minha Esposa Linda,Floyd e Saphira Bem, é Minha Ótima Vida Com Saúde,Sucesso e Paz</p>
+          <p class="muted">Manhã: 3 repetições · Tarde: 6 · Noite: 9. Use como prática de intenção e gratidão, acompanhada de atitudes concretas — não como garantia automática de resultados.</p>
+        </article>
+        <article class="content-card"><h3>Mantra de confiança e equilíbrio</h3>
+          <p class="mantra">EU CONSIGO, EU ME AMO E EU VENÇO.<br>NÃO SOU UM SOLDADO, EU SOU O EXÉRCITO INTEIRO.<br>NÃO OS VEJO NO MEU NÍVEL, NÃO TENHO INIMIGOS.<br>MEMENTO MORI.</p>
+        </article>
+        <article class="content-card"><h3>Mantra de autocontrole</h3>
+          <p class="mantra">Não é o que acontece com você, mas como você reage.<br>Nenhum homem é livre se não for mestre de si mesmo.<br>Eu Sou Feliz, Próspero e Grato, Não Contento Ou Bravo</p>
+          <p class="muted">Preservado exatamente como você escreveu.</p>
+        </article>
+        <article class="content-card"><h3>Dez orações</h3><p class="muted">Esta seção está reservada para a etapa final do fichário. Vamos acrescentar as dez orações quando concluirmos essa parte, sem inventar textos em seu nome.</p><span class="status">SEÇÃO RESERVADA</span></article>
+        <article class="content-card"><h3>Gratidão do dia</h3><label for="gratitudeInput">Pelo que sou grato hoje?</label><textarea id="gratitudeInput" rows="3" placeholder="Registre aqui..."></textarea><button id="saveGratitude" class="primary">Salvar reflexão</button></article>
+      </section>
+
+      <section class="page" id="page-progresso">
+        <div class="section-head"><div><span class="eyebrow">ACOMPANHAMENTO</span><h2>Consistência visível.</h2></div><span class="number-mark">04</span></div>
+        <div class="stats"><article><small>Tarefas concluídas</small><strong id="tasksTotal">0</strong></article><article><small>Dias ativos</small><strong id="daysActive">0</strong></article></div>
+        <article class="content-card"><h3>Avaliação semanal</h3><p class="muted">Dê uma nota honesta de 0 a 10. Use a avaliação para ajustar o plano, nunca para se punir.</p><div id="scoreFields" class="score-fields"></div><label for="weeklyReflection">O que aprendi nesta semana?</label><textarea id="weeklyReflection" rows="3" placeholder="Vitórias, dificuldades e ajustes..."></textarea><button id="saveWeekly" class="primary">Salvar avaliação</button></article>
+        <article class="content-card"><h3>Histórico recente</h3><div id="historyList" class="history-list"></div></article>
+        <div class="data-actions"><button id="exportButton" class="secondary">Exportar meus dados</button><label class="secondary file-label">Importar backup<input id="importInput" type="file" accept="application/json"></label></div>
+        <button id="resetButton" class="danger-link">Apagar dados deste aplicativo</button>
+      </section>
+    </main>
+
+    <footer><span>PROJETO EVOLUÇÃO · MOVIMENTO VERDADEIRO</span><span>VERSÃO 1.0</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
