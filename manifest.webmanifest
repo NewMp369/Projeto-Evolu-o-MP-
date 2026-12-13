@@ -1,23 +1,11 @@
 {
-  "name": "Projeto Evolução — Movimento Verdadeiro",
+  "name": "Projeto Evolução 2.0",
   "short_name": "Evolução",
-  "description": "Seu acompanhamento pessoal de corpo, mente e espírito.",
-  "start_url": "./index.html",
-  "scope": "./",
+  "description": "Sua central pessoal de evolução.",
+  "start_url": "./",
   "display": "standalone",
-  "background_color": "#0d100d",
-  "theme_color": "#10130f",
+  "background_color": "#0d0e0d",
+  "theme_color": "#0d0e0d",
   "lang": "pt-BR",
-  "icons": [
-    {
-      "src": "./assets/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "./assets/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
-  ]
+  "icons": [{ "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
 }
