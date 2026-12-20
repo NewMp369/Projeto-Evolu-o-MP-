@@ -1,4 +1,4 @@
-const CACHE_NAME = 'projeto-evolucao-shell-v3';
+const CACHE_NAME = 'projeto-evolucao-shell-v4';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './app.js', './app.css'];
 
 self.addEventListener('install', event => {
