@@ -30,10 +30,121 @@
   function rankOverall(){return active().length>=80?'OURO I':active().length>=35?'OURO III':active().length>=10?'PRATA I':'PRATA III'}
   function progressFor(p){return Math.min(100,Math.round(active(p).length*7))}
   function renderPage(){switch(state.page){case'overview':return dashboard();case'body':return pillarPage('body');case'mind':return pillarPage('mind');case'spirit':return pillarPage('spirit');case'finance':return pillarPage('finance');case'calendar':return calendarPage();case'goals':return goalsPage();case'diary':return diaryPage();case'achievements':return achievementsPage();case'assistant':return assistantPage();case'profile':return profilePage();case'archive':return archivePage();case'settings':return settingsPage();default:return dashboard()}}
-  function dashboard(){const records=active(),goals=records.filter(r=>r.type==='goal'),events=records.filter(r=>r.type==='event'&&r.payload.date>=today()).sort((a,b)=>a.payload.date.localeCompare(b.payload.date)).slice(0,4),notes=records.filter(r=>r.type==='diary').sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).slice(0,2),fin=active('finance'),income=fin.filter(r=>r.type==='transaction'&&r.payload.kind==='Receita').reduce((s,r)=>s+Number(r.payload.amount||0),0),expense=fin.filter(r=>r.type==='transaction'&&r.payload.kind==='Despesa').reduce((s,r)=>s+Number(r.payload.amount||0),0);
-    return `${head('Central de Comando','Visão integrada da sua evolução. Um painel para enxergar o que importa e acessar cada pilar.',`<button class="btn primary" data-action="create">＋ Novo registro</button>`)}<div class="grid stats"><div class="card"><div class="stat-label">REGISTROS ATIVOS</div><div class="stat-value">${records.length}</div><div class="stat-foot">Seu histórico neste aparelho</div></div><div class="card"><div class="stat-label">METAS EM ANDAMENTO</div><div class="stat-value">${goals.filter(g=>g.payload.status!=='Concluída').length}</div><div class="stat-foot">Objetivos cadastrados</div></div><div class="card"><div class="stat-label">PATENTE GERAL</div><div class="stat-value gold">${rankOverall()}</div><div class="stat-foot">Estimativa local ilustrativa</div></div><div class="card"><div class="stat-label">SALDO REGISTRADO NO MÊS</div><div class="stat-value">${money(income-expense)}</div><div class="stat-foot">Receitas menos despesas lançadas</div></div></div><div class="grid overview-grid">${card('Evolução por pilar',`<div class="pillar-list">${Object.entries(PILLARS).filter(([k])=>k!=='personal').map(([k,p])=>`<div class="pillar-row"><span class="pillar-name">${iconDot(k)}${p.name}</span><div class="progress"><span style="width:${progressFor(k)}%;background:${state.prefs.pillarColors[k]||p.color}"></span></div><small>${active(k).length}</small></div>`).join('')}</div><p class="stat-foot" style="margin-top:17px">Indicadores iniciais baseados nos registros. Patentes oficiais dependerão de critérios de desempenho definidos em cada módulo.</p>`)}${card('Próximos compromissos',events.length?`<div class="list">${events.map(r=>`<div class="list-item"><span>◷</span><div class="grow"><strong>${esc(r.payload.title)}</strong><small>${fmt(r.payload.date)} · ${esc(r.payload.time||'Horário não definido')}</small></div><span class="pill">${esc(PILLARS[r.pillar]?.name||'Pessoal')}</span></div>`).join('')}</div>`:`<div class="empty">Sua agenda está livre por enquanto.<br>Cadastre um compromisso no calendário.</div>`)} </div><div class="grid quick-grid">${[['body','🥊','Corpo','Treinos, medições e recuperação'],['mind','🧠','Mente','Leituras, estudos e cursos'],['spirit','✨','Espírito','Orações e reflexões'],['finance','💰','Financeiro','Receitas, despesas e dívidas']].map(x=>`<div class="card quick-card" data-go="${x[0]}"><div class="q-icon">${x[1]}</div><strong>${x[2]}</strong><small>${x[3]}</small></div>`).join('')}</div><div class="grid section-grid" style="margin-top:14px">${card('Metas em andamento',goals.length?`<div class="list">${goals.slice(0,4).map(goalLine).join('')}</div>`:`<div class="empty">Nenhuma meta cadastrada. Comece definindo um objetivo importante.</div>`)}${card('Últimas reflexões',notes.length?notes.map(r=>`<div class="diary-entry"><small>${fmt(r.createdAt.slice(0,10))}</small><p>${esc(r.payload.text.slice(0,180))}${r.payload.text.length>180?'…':''}</p></div>`).join(''):`<div class="empty">Seu diário está esperando o primeiro registro.</div>`)}</div>`;
+  JavaScript
+
+  function evolutionBoard(){
+    const day = new Date().getDay();
+
+    const plans = [
+      ['Descanso e recuperação','Domingo: descanso, recuperação e preparação para a semana.'],
+      ['Peito, tríceps e explosão','Segunda: hipertrofia, força e coordenação explosiva.'],
+      ['Costas, bíceps e movimentação','Terça: força, puxadas, deslocamentos e movimentação de luta.'],
+      ['Mobilidade e recuperação','Quarta: recuperação ativa e mobilidade.'],
+      ['Ombros, velocidade e reação','Quinta: força, agilidade, velocidade e reação.'],
+      ['Pernas e potência','Sexta: força de pernas, potência e explosão.'],
+      ['Power Yoga','Sábado: 30–45 minutos de yoga forte, mobilidade e força.']
+    ];
+
+    const mantras = [
+      'Eu consigo, eu me amo e eu venço.',
+      'Não sou um soldado, eu sou o exército inteiro.',
+      'Não os vejo no meu nível, não tenho inimigos.',
+      'Memento Mori.',
+      'Não é o que acontece com você, mas como você reage.',
+      'Nenhum homem é livre se não for mestre de si mesmo.',
+      'Eu sou feliz, próspero e grato, não contento ou bravo.',
+      'Não transforme uma emoção momentânea em uma atitude permanente.'
+    ];
+
+    const affirmations = [
+      'Sou responsável pelas minhas escolhas.',
+      'Tenho capacidade de aprender e evoluir.',
+      'Não preciso ser perfeito, preciso ser constante.',
+      'Minhas emoções não precisam controlar minhas atitudes.',
+      'Hoje posso ser melhor do que fui ontem.'
+    ];
+
+    const mantra = mantras[(new Date().getDate()-1) % mantras.length];
+    const affirmation = affirmations[(new Date().getDate()-1) % affirmations.length];
+    const plan = plans[day];
+
+    return `<div class="grid section-grid" style="margin-bottom:14px">
+      ${card('QUADRO DE EVOLUÇÃO',`
+        <div class="stat-foot">Seu direcionamento diário. Um passo de cada vez.</div>
+        <div class="list-item">
+          <div class="grow">
+            <strong>🥊 TREINO DE HOJE</strong>
+            <small>${plan[0]}</small>
+            <p class="stat-foot">${plan[1]}</p>
+          </div>
+        </div>
+        <button class="btn primary" data-go="body">Abrir treinos</button>
+      `,'wide')}
+
+      ${card('MANTRA DO DIA',`
+        <div class="assistant-bubble" style="font-size:17px;font-weight:700">
+          “${mantra}”
+        </div>
+        <button class="btn" data-go="mind">Abrir biblioteca mental</button>
+      `)}
+
+      ${card('AFIRMAÇÃO DO DIA',`
+        <div class="assistant-bubble">${affirmation}</div>
+        <div class="stat-foot">Leia, reflita e coloque em prática.</div>
+      `)}
+
+      ${card('ROTINA DIÁRIA',`
+        <div class="list">
+          <div class="list-item"><div class="grow"><strong>☀️ Manhã</strong><small>Abertura do dia e oração de gratidão.</small></div></div>
+          <div class="list-item"><div class="grow"><strong>🌤️ Tarde</strong><small>Presença, respiração e conexão.</small></div></div>
+          <div class="list-item"><div class="grow"><strong>🌙 Noite</strong><small>10 min de reflexão e desenvolvimento mental + 10 min de orações.</small></div></div>
+        </div>
+        <button class="btn" data-go="spirit">Abrir práticas espirituais</button>
+      `)}
+
+      ${card('OBJETIVO 3–6–9',`
+        <div class="assistant-bubble">
+          Agradeço pelos 100.000$ na minha conta, minha esposa linda, Floyd e Saphira bem, e minha ótima vida com saúde, sucesso e paz.
+        </div>
+      `,'wide')}
+    </div>`;
   }
-  function goalLine(r){return `<div class="list-item"><span>◇</span><div class="grow"><strong>${esc(r.payload.title)}</strong><small>${esc(r.payload.pillar||'Pessoal')} · ${r.payload.due?`até ${fmt(r.payload.due)}`:'Sem prazo'}</small></div><span class="pill">${esc(r.payload.status||'Em andamento')}</span></div>`}
+
+  function dashboard(){
+    const records=active(),
+      goals=records.filter(r=>r.type==='goal'),
+      events=records.filter(r=>r.type==='event'&&r.payload.date>=today())
+        .sort((a,b)=>a.payload.date.localeCompare(b.payload.date)).slice(0,4),
+      notes=records.filter(r=>r.type==='diary')
+        .sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).slice(0,2),
+      fin=active('finance'),
+      income=fin.filter(r=>r.type==='transaction'&&r.payload.kind==='Receita')
+        .reduce((s,r)=>s+Number(r.payload.amount||0),0),
+      expense=fin.filter(r=>r.type==='transaction'&&r.payload.kind==='Despesa')
+        .reduce((s,r)=>s+Number(r.payload.amount||0),0);
+
+    return `${head('Central de Comando','Visão integrada da sua evolução. Um painel para enxergar o que importa e acessar cada pilar.',`<button class="btn primary" data-action="create">＋ Novo registro</button>`)}
+      ${evolutionBoard()}
+      <div class="grid stats">
+        <div class="card"><div class="stat-label">REGISTROS ATIVOS</div><div class="stat-value">${records.length}</div><div class="stat-foot">Seu histórico neste aparelho</div></div>
+        <div class="card"><div class="stat-label">METAS EM ANDAMENTO</div><div class="stat-value">${goals.filter(g=>g.payload.status!=='Concluída').length}</div><div class="stat-foot">Objetivos cadastrados</div></div>
+        <div class="card"><div class="stat-label">PATENTE GERAL</div><div class="stat-value gold">${rankOverall()}</div><div class="stat-foot">Estimativa local ilustrativa</div></div>
+        <div class="card"><div class="stat-label">SALDO REGISTRADO NO MÊS</div><div class="stat-value">${money(income-expense)}</div><div class="stat-foot">Receitas menos despesas lançadas</div></div>
+      </div>
+      <div class="grid overview-grid">
+        ${card('Evolução por pilar',`<div class="pillar-list">${Object.entries(PILLARS).filter(([k])=>k!=='personal').map(([k,p])=>`<div class="pillar-row"><span class="pillar-name">${iconDot(k)}${p.name}</span><div class="progress"><span style="width:${progressFor(k)}%;background:${state.prefs.pillarColors[k]||p.color}"></span></div><small>${active(k).length}</small></div>`).join('')}</div><p class="stat-foot" style="margin-top:17px">Indicadores iniciais baseados nos registros. Patentes oficiais dependerão de critérios de desempenho definidos em cada módulo.</p>`)}
+        ${card('Próximos compromissos',events.length?`<div class="list">${events.map(r=>`<div class="list-item"><span>◷</span><div class="grow"><strong>${esc(r.payload.title)}</strong><small>${fmt(r.payload.date)} · ${esc(r.payload.time||'Horário não definido')}</small></div><span class="pill">${esc(PILLARS[r.pillar]?.name||'Pessoal')}</span></div>`).join('')}</div>`:`<div class="empty">Sua agenda está livre por enquanto.<br>Cadastre um compromisso no calendário.</div>`)}
+      </div>
+      <div class="grid quick-grid">
+        ${[['body','🥊','Corpo','Treinos, medições e recuperação'],['mind','🧠','Mente','Leituras, estudos e cursos'],['spirit','✨','Espírito','Orações e reflexões'],['finance','💰','Financeiro','Receitas, despesas e dívidas']].map(x=>`<div class="card quick-card" data-go="${x[0]}"><div class="q-icon">${x[1]}</div><strong>${x[2]}</strong><small>${x[3]}</small></div>`).join('')}
+      </div>
+      <div class="grid section-grid" style="margin-top:14px">
+        ${card('Metas em andamento',goals.length?`<div class="list">${goals.slice(0,4).map(goalLine).join('')}</div>`:`<div class="empty">Nenhuma meta cadastrada. Comece definindo um objetivo importante.</div>`)}
+        ${card('Últimas reflexões',notes.length?notes.map(r=>`<div class="diary-entry"><small>${fmt(r.createdAt.slice(0,10))}</small><p>${esc(r.payload.text.slice(0,180))}${r.payload.text.length>180?'…':''}</p></div>`).join(''):`<div class="empty">Seu diário está esperando o primeiro registro.</div>`)}
+      </div>`;
+  }
+
+  (r){return `<div class="list-item"><span>◇</span><div class="grow"><strong>${esc(r.payload.title)}</strong><small>${esc(r.payload.pillar||'Pessoal')} · ${r.payload.due?`até ${fmt(r.payload.due)}`:'Sem prazo'}</small></div><span class="pill">${esc(r.payload.status||'Em andamento')}</span></div>`}
   function pillarPage(p){const meta=PILLARS[p],items=active(p),types=p==='body'?['workout','measurement','recovery']:p==='mind'?['study','reading','course','idea']:p==='spirit'?['prayer','reflection','meditation','gratitude']:['transaction','debt','receivable','business','investment'];const titles={body:'Treinos e desempenho',mind:'Biblioteca e aprendizado',spirit:'Práticas e reflexões',finance:'Movimentações e planejamento'};const filtered=items.filter(r=>types.includes(r.type));let top='';if(p==='finance'){const tx=filtered.filter(r=>r.type==='transaction'),inc=tx.filter(r=>r.payload.kind==='Receita').reduce((a,r)=>a+ +r.payload.amount,0),out=tx.filter(r=>r.payload.kind==='Despesa').reduce((a,r)=>a+ +r.payload.amount,0);top=`<div class="grid stats"><div class="card"><div class="stat-label">RECEITAS REGISTRADAS</div><div class="stat-value">${money(inc)}</div></div><div class="card"><div class="stat-label">DESPESAS REGISTRADAS</div><div class="stat-value">${money(out)}</div></div><div class="card"><div class="stat-label">SALDO DAS MOVIMENTAÇÕES</div><div class="stat-value">${money(inc-out)}</div></div><div class="card"><div class="stat-label">REGISTROS FINANCEIROS</div><div class="stat-value">${filtered.length}</div></div></div>`}else top=`<div class="grid stats"><div class="card"><div class="stat-label">REGISTROS</div><div class="stat-value">${filtered.length}</div><div class="stat-foot">Itens cadastrados</div></div><div class="card"><div class="stat-label">CONSTÂNCIA</div><div class="stat-value">${progressFor(p)}%</div><div class="stat-foot">Indicador inicial de atividade</div></div><div class="card"><div class="stat-label">METAS DO PILAR</div><div class="stat-value">${active().filter(r=>r.type==='goal'&&r.payload.pillar===meta.name).length}</div><div class="stat-foot">Objetivos vinculados</div></div><div class="card"><div class="stat-label">PILAR</div><div class="stat-value" style="font-size:19px;color:${meta.color}">${meta.name}</div><div class="stat-foot">Área independente</div></div></div>`;
     const formBtn=`<button class="btn primary" data-create-pillar="${p}">＋ Adicionar</button>`;return `${head(meta.name,meta.desc,formBtn)}${top}<div class="grid section-grid">${card(titles[p],filtered.length?`<div class="list">${filtered.slice().sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).map(r=>recordLine(r)).join('')}</div>`:`<div class="empty">Ainda não há registros nesta área.<br>Use “Adicionar” para começar seu histórico.</div>`,'wide')}${p==='body'?card('Treino atual',`${activeWorkout?`<div class="assistant-bubble">Treino em andamento desde ${new Date(activeWorkout.startedAt).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}. <b id="workout-clock">00:00</b></div><button class="btn primary" id="workout-stop">Finalizar e salvar treino</button>`:`<p class="stat-foot">Inicie o cronômetro ao começar. Ao finalizar, o tempo será registrado automaticamente, sem exigir séries ou repetições.</p><button class="btn primary" id="workout-start">▶ Iniciar treino</button>`} <button class="btn" data-create-type="workout" data-pillar="body">Registro manual</button>`):''}${p==='mind'?card('Bibliotecas de aprendizado',`<p class="stat-foot">Organize leituras, cursos, estudos e ideias em andamento. Registre o que aprendeu e mantenha seu histórico.</p><button class="btn" data-create-type="reading" data-pillar="mind">Adicionar leitura</button> <button class="btn" data-create-type="course" data-pillar="mind">Adicionar curso</button>`):''}${p==='spirit'?card('Rotina espiritual',`<p class="stat-foot">Registre orações, gratidão, meditação e reflexões. Conteúdo livre e respeitoso, definido por você.</p><button class="btn" data-create-type="prayer" data-pillar="spirit">Registrar prática</button><p class="stat-foot" style="margin-top:14px"><b>10 temas de oração/reflexão:</b> gratidão, sabedoria, coragem, humildade, perdão, proteção, compaixão, serenidade, propósito e esperança. Você pode adaptar o conteúdo à sua própria espiritualidade.</p>`):''}${p==='finance'?card('Controles financeiros',`<p class="stat-foot">Lance receitas e despesas, acompanhe dívidas, recebíveis, negócios e investimentos. Valores informados por você; nada é movimentado automaticamente.</p><button class="btn" data-create-type="transaction" data-pillar="finance">Nova movimentação</button> <button class="btn" data-create-type="debt" data-pillar="finance">Cadastrar dívida</button>`):''}</div>`;
   }
