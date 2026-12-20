@@ -1,4 +1,3 @@
-CSS
 /* =========================================
    PROJETO EVOLUÇÃO 2.0.0
    Identidade visual: preto, grafite e dourado
@@ -1263,4 +1262,41 @@ input[type="file"] {
     transition-duration: .01ms !important;
     animation-duration: .01ms !important;
   }
+}
+
+
+/* Foto de perfil */
+.avatar,
+.top-avatar {
+  overflow: hidden;
+}
+.avatar img,
+.top-avatar img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.profile-photo-preview {
+  width: 88px;
+  height: 88px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel);
+}
+.profile-photo-preview img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-weight: 800;
 }

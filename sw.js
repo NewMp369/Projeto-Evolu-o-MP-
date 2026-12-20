@@ -1,5 +1,5 @@
-const CACHE_NAME = 'projeto-evolucao-shell-v3';
-const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './app.js', './app.css'];
+const CACHE_NAME = 'projeto-evolucao-shell-v4';
+const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './app.js', './app.css'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));

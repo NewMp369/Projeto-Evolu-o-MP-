@@ -1,0 +1,25 @@
+name: Validar JavaScript
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [reparo-dashboard-seguro]
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verificar sintaxe do app.js
+        run: |
+          node --check app.js
+          node --check sw.js
+      - name: Verificar estrutura básica do CSS
+        run: |
+          node -e "const fs=require('fs'); const css=fs.readFileSync('app.css','utf8'); if (!css.startsWith('/*')) throw new Error('app.css deve começar com comentário CSS'); const open=(css.match(/{/g)||[]).length; const close=(css.match(/}/g)||[]).length; if(open!==close) throw new Error('Chaves CSS desbalanceadas');"
