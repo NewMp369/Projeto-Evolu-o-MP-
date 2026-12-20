@@ -62,7 +62,7 @@
       'Hoje posso ser melhor do que fui ontem.'
     ];
 
-    const mantra = mantras[(new Date().getDate()-1) % mantras.length];
+    const mantra = DAILY_PHRASES[(new Date().getDate()-1) % DAILY_PHRASES.length];
     const affirmation = affirmations[(new Date().getDate()-1) % affirmations.length];
     const plan = plans[day];
 
@@ -79,7 +79,7 @@
         <button class="btn primary" data-go="body">Abrir treinos</button>
       `,'wide')}
 
-      ${card('MANTRA DO DIA',`
+      ${card('FRASE DO DIA',`
         <div class="assistant-bubble" style="font-size:17px;font-weight:700">
           “${mantra}”
         </div>
