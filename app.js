@@ -2,7 +2,7 @@
   'use strict';
   const DB_NAME='projeto-evolucao-2-local', STORE='records', OUTBOX='outbox', PREF='pe2-preferences';
   const PILLARS={body:{name:'Corpo',color:'#e05252',desc:'Força, massa muscular, velocidade, mobilidade e desempenho.'},mind:{name:'Mente',color:'#438ff5',desc:'Conhecimento, disciplina, inteligência emocional e aprendizado.'},spirit:{name:'Espírito',color:'#a477e8',desc:'Presença, gratidão, reflexão e conexão.'},finance:{name:'Financeiro',color:'#d6b45c',desc:'Organização financeira, dívidas, recebíveis, negócios e investimentos.'},personal:{name:'Pessoal',color:'#a6ada2',desc:'Compromissos e assuntos pessoais.'}};
-  const NAV=[['overview','◈','Central de Comando'],['body','●','Corpo'],['mind','●','Mente'],['spirit','●','Espírito'],['finance','●','Financeiro'],['calendar','▦','Calendário'],['goals','◇','Metas e objetivos'],['diary','▤','Diário de Evolução'],['achievements','✧','Patentes e medalhas'],['assistant','✦','Assistente inteligente'],['profile','◎','Meu perfil'],['archive','▣','Arquivados'],['settings','⚙','Configurações']];
+  const NAV=[['overview','◈','Central de Comando'],['body','●','Corpo'],['mind','●','Mente'],['spirit','●','Espírito'],['finance','●','Financeiro'],['challenges','◇','Desafios semanais'],['ideas','✦','Ideias de negócios'],['calendar','▦','Calendário'],['goals','◇','Metas e objetivos'],['diary','▤','Diário de Evolução'],['achievements','✧','Patentes e medalhas'],['assistant','✦','Assistente inteligente'],['profile','◎','Meu perfil'],['archive','▣','Arquivados'],['settings','⚙','Configurações']];
   const TYPES={body:['Treino','Sessão','Medição','Recuperação'],mind:['Estudo','Leitura','Curso','Ideia'],spirit:['Oração','Reflexão','Meditação','Gratidão'],finance:['Receita','Despesa','Transferência interna','Conta / carteira','Dívida','Recebível','Investimento','Negócio'],calendar:['Compromisso','Tarefa','Lembrete'],goals:['Meta'],diary:['Diário'],mission:['Missão'],profile:['Perfil']};
   let db, activeWorkout=JSON.parse(localStorage.getItem('pe2-active-workout')||'null'), workoutTicker=null, state={page:'overview',records:[],prefs:{theme:'dark',name:'',codename:'',pillarColors:{body:'#e05252',mind:'#438ff5',spirit:'#a477e8',finance:'#d6b45c'},schedule:{morning:'',afternoon:'',night:''},notifications:false},month:new Date(),search:''};
   const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -29,7 +29,7 @@
   function card(title,body,extra=''){return `<section class="card ${extra}"><div class="card-title"><h2>${title}</h2></div>${body}</section>`}
   function rankOverall(){return active().length>=80?'OURO I':active().length>=35?'OURO III':active().length>=10?'PRATA I':'PRATA III'}
   function progressFor(p){const cutoff=Date.now()-7*864e5;return new Set(active(p).filter(r=>new Date(r.createdAt).getTime()>=cutoff).map(r=>localDate(r.createdAt))).size}
-  function renderPage(){switch(state.page){case'overview':return dashboard();case'body':return pillarPage('body');case'mind':return pillarPage('mind');case'spirit':return pillarPage('spirit');case'finance':return pillarPage('finance');case'calendar':return calendarPage();case'goals':return goalsPage();case'diary':return diaryPage();case'achievements':return achievementsPage();case'assistant':return assistantPage();case'profile':return profilePage();case'archive':return archivePage();case'settings':return settingsPage();default:return dashboard()}}
+  function renderPage(){switch(state.page){case'overview':return dashboard();case'body':return pillarPage('body');case'mind':return pillarPage('mind');case'spirit':return pillarPage('spirit');case'finance':return pillarPage('finance');case'challenges':return weeklyChallengesPage();case'ideas':return businessIdeasPage();case'calendar':return calendarPage();case'goals':return goalsPage();case'diary':return diaryPage();case'achievements':return achievementsPage();case'assistant':return assistantPage();case'profile':return profilePage();case'archive':return archivePage();case'settings':return settingsPage();default:return dashboard()}}
   function evolutionBoard(){
     const day = new Date().getDay();
 
@@ -248,6 +248,131 @@
     {name:'Oração por família e pessoas queridas',focus:'Cuidado e vínculo',time:'3–5 min',how:'Dedique um momento às pessoas importantes, desejando saúde, proteção, paz e sabedoria para cuidar dos relacionamentos.'},
     {name:'Esperança e recomeço',focus:'Resiliência',time:'3–5 min',how:'Reconheça uma dificuldade sem se definir por ela. Escolha um próximo passo possível e cultive esperança com responsabilidade.'}
   ];
+
+  const EVOLUTION_STORE = 'pe2-evolution-system-v1';
+  const WEEKLY_CHALLENGES = {
+    body: [
+      {title:'Base forte',focus:'Constância sem sacrificar a recuperação',steps:['Complete duas sessões de força com técnica controlada.','Faça uma sessão curta de mobilidade ou caminhada leve.','Registre uma sessão e uma observação sobre sua recuperação.']},
+      {title:'Explosão com qualidade',focus:'Potência, aterrissagem e descanso',steps:['Faça aquecimento completo antes da sessão.','Pratique dois movimentos pliométricos adequados ao seu nível, com pausas.','Registre como estavam técnica, velocidade e recuperação.']},
+      {title:'Motor de luta',focus:'Condicionamento e movimentação',steps:['Faça dois rounds de shadowboxing técnico.','Pratique deslocamentos, esquivas e saídas de ângulo.','Inclua uma sessão leve de recuperação e mobilidade.']},
+      {title:'Força que permanece',focus:'Construir capacidade com consistência',steps:['Complete uma sessão de empurrar e uma de puxar.','Treine pernas sem levar todas as séries à falha.','Anote um exercício em que percebeu evolução técnica.']},
+      {title:'Agilidade consciente',focus:'Pés rápidos e controle corporal',steps:['Pratique escada de agilidade em ritmo confortável.','Faça deslocamentos laterais e mudanças de direção controladas.','Finalize com mobilidade de quadril e tornozelos.']},
+      {title:'Corpo completo',focus:'Força, mobilidade e equilíbrio',steps:['Faça uma sessão de corpo inteiro adaptada ao equipamento disponível.','Faça 20 minutos de mobilidade, yoga ou caminhada.','Registre peso ou medida somente se fizer sentido nesta semana.']},
+      {title:'Semana de consistência',focus:'Cumprir o possível e respeitar limites',steps:['Realize duas sessões planejadas.','Faça uma atividade leve de recuperação.','Revise sono, energia e alimentação sem julgamento.']},
+      {title:'Qualidade acima do volume',focus:'Execução precisa e recuperação',steps:['Escolha poucos exercícios e execute com técnica.','Pratique mobilidade e estabilidade do tronco.','Identifique um ajuste para a próxima semana.']}
+    ],
+    mind: [
+      {title:'Atenção treinada',focus:'Concentração no que importa',steps:['Faça uma sessão de leitura profunda sem notificações.','Pratique recordação ativa de um conteúdo estudado.','Escolha três prioridades realistas para um dia.']},
+      {title:'Mente sob comando',focus:'Criar espaço entre emoção e atitude',steps:['Pratique a pausa consciente antes de uma resposta difícil.','Registre uma emoção, seu gatilho e uma resposta escolhida.','Leia um mantra e transforme-o em uma atitude concreta.']},
+      {title:'Aprender para aplicar',focus:'Conhecimento que vira habilidade',steps:['Estude um tema por pelo menos 20 minutos.','Explique o que aprendeu sem consultar o material.','Aplique uma ideia em uma pequena experiência real.']},
+      {title:'Clareza e disciplina',focus:'Menos dispersão, mais direção',steps:['Planeje as três prioridades de um dia.','Faça um bloco de trabalho focado sem alternar tarefas.','Revise o que ajudou e o que atrapalhou sua concentração.']},
+      {title:'Memória ativa',focus:'Lembrar, relacionar e revisar',steps:['Faça recordação ativa de um estudo anterior.','Crie cinco perguntas sobre o conteúdo aprendido.','Revise as respostas após algumas horas.']},
+      {title:'Autoconhecimento',focus:'Entender padrões sem se condenar',steps:['Escreva uma reflexão honesta no diário.','Identifique um padrão que deseja mudar.','Escolha uma ação pequena para testar durante a semana.']},
+      {title:'Comunicação consciente',focus:'Escuta, clareza e respeito',steps:['Em uma conversa, escute sem interromper.','Organize uma ideia difícil em três pontos simples.','Reflita sobre uma conversa e o que poderia melhorar.']},
+      {title:'Semana do foco',focus:'Atenção como recurso valioso',steps:['Defina um horário curto para estudar.','Afaste uma distração durante uma tarefa importante.','Conclua uma tarefa que vinha sendo adiada.']}
+    ],
+    spirit: [
+      {title:'Gratidão presente',focus:'Reconhecer o que sustenta sua caminhada',steps:['Faça sua oração breve de abertura e gratidão.','Registre três coisas concretas pelas quais agradece.','Demonstre gratidão a alguém com uma atitude.']},
+      {title:'Silêncio e presença',focus:'Desacelerar e observar',steps:['Faça cinco minutos de silêncio sem tela.','Pratique meditação de presença por alguns minutos.','Faça uma pausa consciente no meio do dia.']},
+      {title:'Propósito em ação',focus:'Alinhar valores e atitudes',steps:['Escreva três valores que deseja representar.','Escolha uma atitude de bondade ou serviço.','Revise à noite se suas escolhas combinaram com seus valores.']},
+      {title:'Sabedoria e serenidade',focus:'Discernimento em momentos difíceis',steps:['Faça uma oração por sabedoria.','Separe uma preocupação entre o que controla e o que não controla.','Escolha uma atitude responsável em vez de agir no impulso.']},
+      {title:'Perdão com limites',focus:'Soltar o peso sem abandonar sua segurança',steps:['Reflita sobre algo que ainda pesa emocionalmente.','Escreva quais limites saudáveis precisam ser respeitados.','Escolha um passo seguro em direção à paz.']},
+      {title:'Conexão e compaixão',focus:'Cultivar relações e cuidado',steps:['Reserve um momento de oração por pessoas queridas.','Faça um gesto concreto de ajuda ou respeito.','Pratique uma conversa com escuta e presença.']},
+      {title:'Noite de reflexão',focus:'Encerrar o dia com consciência',steps:['Reserve dez minutos para reflexão noturna.','Faça sua oração ou leitura espiritual.','Anote um aprendizado e uma intenção para amanhã.']},
+      {title:'Esperança e recomeço',focus:'Continuar com humildade e coragem',steps:['Reconheça uma dificuldade sem se definir por ela.','Faça uma pausa de respiração natural e presença.','Escolha um próximo passo possível e agradeça pela oportunidade.']}
+    ],
+    finance: [
+      {title:'Visão do dinheiro',focus:'Saber o que entra, sai e permanece',steps:['Cadastre ou revise suas contas e carteiras.','Registre as movimentações dos últimos dias.','Confira o fluxo do mês e identifique uma despesa ajustável.']},
+      {title:'Dívidas sob controle',focus:'Clareza, prioridade e negociação',steps:['Revise os saldos pendentes e vencimentos.','Atualize um pagamento ou recebimento realizado.','Defina um próximo passo realista para uma dívida prioritária.']},
+      {title:'Recebíveis em dia',focus:'Acompanhar valores e compromissos',steps:['Revise quem deve, quanto falta e a data combinada.','Registre uma cobrança ou confirmação de recebimento.','Separe dinheiro recebido de dinheiro ainda prometido.']},
+      {title:'Orçamento consciente',focus:'Planejar antes de gastar',steps:['Liste despesas essenciais e variáveis.','Defina um limite para uma categoria de gasto.','Compare o planejado com o que realmente saiu.']},
+      {title:'Capital e oportunidades',focus:'Construir margem para crescer',steps:['Revise capital disponível sem contar valores incertos.','Escolha uma ideia de negócio para validar sem investimento alto.','Calcule custo, preço e margem antes de executar.']},
+      {title:'Contas organizadas',focus:'Evitar saldo duplicado ou confuso',steps:['Confira o saldo inicial de uma conta.','Registre corretamente uma transferência interna.','Verifique se a transferência não foi lançada como receita ou despesa.']},
+      {title:'Proteção financeira',focus:'Criar estabilidade',steps:['Revise os próximos vencimentos.','Defina uma meta de reserva compatível com sua realidade.','Anote um risco financeiro e uma forma de reduzi-lo.']},
+      {title:'Revisão de negócios',focus:'Medir resultado e próximo passo',steps:['Revise entradas e custos de um negócio.','Identifique uma tarefa que aumenta valor para o cliente.','Defina um teste pequeno para a próxima semana.']}
+    ]
+  };
+  const BUSINESS_IDEAS = [
+    {title:'Kit digital de checklists de obra',area:'Construção e manutenção',model:'Venda de modelos editáveis e atualização opcional.',test:'Converse com cinco profissionais de obra, ofereça um checklist simples e tente pré-vender antes de montar o kit completo.',difficulty:'Baixa',angle:'Produto digital'},
+    {title:'Plano de manutenção preventiva para comércios',area:'Serviços locais',model:'Contrato mensal com inspeções e relatórios de manutenção dentro das qualificações profissionais aplicáveis.',test:'Mapeie dez pequenos comércios, descubra as dores mais comuns e proponha um piloto pago com escopo claro.',difficulty:'Média',angle:'Receita recorrente'},
+    {title:'Catálogo de WhatsApp para lojas locais',area:'Comércio local',model:'Implantação inicial mais mensalidade de atualização.',test:'Monte um catálogo demonstrativo para uma loja e compare pedidos recebidos antes e depois.',difficulty:'Baixa',angle:'Serviço local'},
+    {title:'Conteúdo curto para profissionais e empresas',area:'Marketing digital',model:'Pacote mensal de vídeos curtos, edição e calendário editorial.',test:'Produza três exemplos para um único nicho e ofereça um pacote experimental de duas semanas.',difficulty:'Baixa',angle:'Serviço recorrente'},
+    {title:'Microautomação de atendimento',area:'IA aplicada',model:'Configuração de respostas frequentes, triagem e organização de contatos.',test:'Escolha uma empresa com perguntas repetitivas, desenhe o fluxo e valide o ganho de tempo antes de automatizar.',difficulty:'Média',angle:'Serviço B2B'},
+    {title:'Planilhas de orçamento e medição',area:'Construção e gestão',model:'Venda de planilhas prontas com personalização adicional.',test:'Valide com três encarregados quais controles mais consomem tempo e faça uma primeira versão de uma única planilha.',difficulty:'Baixa',angle:'Produto digital'},
+    {title:'Biblioteca de modelos para eletricistas',area:'Educação prática',model:'Pacote de checklists, fichas de visita e modelos de orçamento.',test:'Pergunte a profissionais quais documentos reutilizam toda semana e teste um pacote pequeno.',difficulty:'Baixa',angle:'Produto digital'},
+    {title:'Curadoria de fornecedores locais',area:'Serviços e indústria',model:'Diretório especializado com destaque pago e geração de contatos, sem prometer certificação.',test:'Selecione um bairro ou segmento, confirme dados de 20 fornecedores e teste se compradores valorizam a lista.',difficulty:'Média',angle:'Diretório de nicho'},
+    {title:'Afiliados com conteúdo útil',area:'Vendas digitais',model:'Comissões por indicação de produtos e cursos relevantes.',test:'Escolha um nicho que conhece, publique conteúdo comparativo honesto e acompanhe cliques e conversões por 30 dias.',difficulty:'Baixa',angle:'Comissão'},
+    {title:'Mini-curso de organização para equipes de obra',area:'Educação profissional',model:'Aula gravada, material de apoio e versão para empresas.',test:'Faça uma aula piloto ao vivo para um grupo pequeno, recolha dúvidas e valide disposição de pagamento.',difficulty:'Média',angle:'Produto educacional'},
+    {title:'Relatórios fotográficos de andamento',area:'Construção e reformas',model:'Serviço por obra ou assinatura para documentação visual e organização de evidências.',test:'Ofereça um relatório-piloto a um pequeno empreiteiro e meça se reduz retrabalho de comunicação.',difficulty:'Baixa',angle:'Serviço B2B'},
+    {title:'Organização digital de pequenos negócios',area:'Produtividade',model:'Implantação de formulários, agenda, cadastro e planilha de acompanhamento.',test:'Escolha um negócio com processos feitos em papel e digitalize apenas um fluxo por vez.',difficulty:'Média',angle:'Implantação'},
+    {title:'Newsletter de IA para negócios locais',area:'IA e educação',model:'Assinatura ou patrocínio futuro, com conteúdo prático e exemplos testados.',test:'Envie quatro edições gratuitas para um nicho e pergunte quais dicas foram realmente aplicadas.',difficulty:'Baixa',angle:'Mídia de nicho'},
+    {title:'Pacote de presença digital para prestadores',area:'Marketing local',model:'Página simples, perfil comercial, fotos e formulário de orçamento.',test:'Monte uma demonstração para um único profissional e venda a implantação com escopo fechado.',difficulty:'Média',angle:'Serviço de implantação'},
+    {title:'Painel simples de custos por obra',area:'Construção e gestão',model:'Modelo de acompanhamento por etapa, equipe e material.',test:'Crie um protótipo com dados fictícios e valide os campos com duas pequenas empresas antes de inserir dados reais.',difficulty:'Média',angle:'Ferramenta B2B'},
+    {title:'Clube de ofertas de cursos e ferramentas',area:'Comunidade e curadoria',model:'Curadoria com links afiliados claramente identificados e conteúdo próprio.',test:'Crie uma lista semanal gratuita, meça abertura e interesse e só depois avalie monetização.',difficulty:'Baixa',angle:'Comunidade'}
+  ];
+  function evolutionData(){
+    try{
+      const d=JSON.parse(localStorage.getItem(EVOLUTION_STORE)||'{}');
+      return {completions:d.completions||{},awards:d.awards||{},challengeXp:Number(d.challengeXp||0),savedIdeas:d.savedIdeas||[],monthlyNotes:d.monthlyNotes||{}};
+    }catch{return {completions:{},awards:{},challengeXp:0,savedIdeas:[],monthlyNotes:{}}}
+  }
+  function saveEvolutionData(data){localStorage.setItem(EVOLUTION_STORE,JSON.stringify(data))}
+  function weekStartKey(){
+    const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return localDate(d);
+  }
+  function weekCycle(){return Math.floor(Date.parse(weekStartKey()+'T00:00:00Z')/(7*86400000))}
+  function activeChallenge(pillar){
+    const list=WEEKLY_CHALLENGES[pillar]||[];
+    return list.length?list[weekCycle()%list.length]:null;
+  }
+  function challengeProgress(pillar){
+    const data=evolutionData(),key=weekStartKey()+'|'+pillar,done=data.completions[key]||[],challenge=activeChallenge(pillar);
+    return {done,challenge,total:challenge?.steps.length||0,percent:challenge?.steps.length?Math.round(done.length/challenge.steps.length*100):0,key,awarded:!!data.awards[key]};
+  }
+  function weeklyChallengesPage(){
+    const labels={body:'Corpo',mind:'Mente',spirit:'Espírito',finance:'Financeiro'};
+    const colors={body:'var(--pillar-body)',mind:'var(--pillar-mind)',spirit:'var(--pillar-spirit)',finance:'var(--pillar-finance)'};
+    const cards=['body','mind','spirit','finance'].map(p=>{
+      const info=challengeProgress(p),c=info.challenge;
+      const steps=c.steps.map((step,i)=>'<div class="challenge-step '+(info.done.includes(i)?'is-done':'')+'"><span class="challenge-check">'+(info.done.includes(i)?'✓':'0'+(i+1))+'</span><div class="grow"><strong>'+esc(step)+'</strong></div><button class="btn '+(info.done.includes(i)?'':'primary')+'" data-challenge-toggle="'+p+'" data-challenge-step="'+i+'">'+(info.done.includes(i)?'Concluída':'Marcar')+'</button></div>').join('');
+      return '<section class="card challenge-card" style="--challenge-color:'+colors[p]+'"><div class="challenge-top"><span class="challenge-pillar">'+labels[p]+'</span><span class="pill">'+info.done.length+'/'+info.total+' etapas</span></div><h2>'+esc(c.title)+'</h2><p class="stat-foot">'+esc(c.focus)+'</p><div class="progress challenge-progress"><span style="width:'+info.percent+'%"></span></div><div class="challenge-steps">'+steps+'</div><div class="challenge-foot">'+(info.percent===100?'<b>Desafio concluído nesta semana.</b>':'Mais um pequeno avanço por vez.')+'</div></section>';
+    }).join('');
+    const start=weekStartKey(),end=new Date(start+'T12:00:00');end.setDate(end.getDate()+6);
+    const data=evolutionData();
+    return head('Desafios semanais','Quatro missões que evoluem junto com você. As etapas são flexíveis: adapte a intensidade à sua condição, rotina e recursos.')+
+      '<div class="challenge-banner"><div><div class="eyebrow">CICLO ATUAL</div><h2>Semana de '+fmt(start)+' a '+fmt(localDate(end))+'</h2><p>Conclua as etapas no seu ritmo. Os desafios mudam a cada semana e o histórico permanece salvo no aparelho.</p></div><div class="challenge-xp"><strong>'+data.challengeXp+'</strong><small>XP de desafios</small></div></div>'+
+      '<div class="grid challenge-grid">'+cards+'</div>'+
+      '<section class="card monthly-path"><div class="eyebrow">CONSTRUÇÃO DE LONGO PRAZO</div><h2>Um ciclo de 30 dias, quatro pilares</h2><div class="grid monthly-grid">'+[
+        ['Corpo','Construir uma rotina sustentável, registrar medidas úteis e evoluir sem pular etapas.','body'],
+        ['Mente','Estudar um tema, praticar recordação ativa e aplicar um aprendizado no cotidiano.','mind'],
+        ['Espírito','Criar momentos de oração, presença, gratidão e reflexão sem cobrança.','spirit'],
+        ['Financeiro','Atualizar contas, mapear compromissos e testar uma ideia de renda com baixo risco.','finance']
+      ].map(x=>'<div class="monthly-item"><b>'+x[0]+'</b><p>'+x[1]+'</p><button class="btn" data-go="'+x[2]+'">Abrir pilar</button></div>').join('')+'</div></section>';
+  }
+  function businessIdeasPage(){
+    const index=weekCycle()%BUSINESS_IDEAS.length,featured=BUSINESS_IDEAS[index],data=evolutionData();
+    const saved=new Set(data.savedIdeas||[]);
+    const tiles=BUSINESS_IDEAS.map((idea,i)=>'<article class="idea-card"><div class="idea-meta"><span>'+esc(idea.area)+'</span><span>'+esc(idea.difficulty)+'</span></div><h3>'+esc(idea.title)+'</h3><p>'+esc(idea.model)+'</p><div class="idea-test"><b>Primeiro teste</b><br>'+esc(idea.test)+'</div><button class="btn primary" data-save-idea="'+i+'">Transformar em projeto</button>'+(saved.has(i)?'<span class="idea-saved">Salva como ideia</span>':'')+'</article>').join('');
+    return head('Laboratório de negócios','Ideias práticas para pesquisar e testar. Comece validando a procura antes de gastar dinheiro ou assumir compromissos.')+
+      '<section class="business-spotlight"><div class="eyebrow">OPORTUNIDADE DA SEMANA · '+esc(featured.angle.toUpperCase())+'</div><h2>'+esc(featured.title)+'</h2><p>'+esc(featured.model)+'</p><div class="idea-test"><b>Experimento inicial:</b> '+esc(featured.test)+'</div><button class="btn primary" data-save-idea="'+index+'">Levar para meus projetos</button></section>'+
+      '<div class="idea-toolbar"><span>'+BUSINESS_IDEAS.length+' ideias para explorar</span><span>Valide antes de investir</span></div><div class="grid idea-grid">'+tiles+'</div>'+
+      '<p class="stat-foot">As ideias são pontos de partida, não promessas de lucro. Pesquise concorrência, custos, regras aplicáveis e capacidade de execução antes de investir.</p>';
+  }
+  function lifestyleHero(){
+    return '<section class="evolution-hero"><img src="./assets/evolucao-hero.webp" alt="Ilustração simbólica de força, conhecimento, espiritualidade e prosperidade" fetchpriority="high"><div class="hero-shade"></div><div class="hero-copy"><span class="eyebrow">PROJETO EVOLUÇÃO · SUA JORNADA CONTINUA</span><h2>Construa uma vida da qual tenha orgulho.</h2><p>Corpo forte. Mente clara. Espírito em paz. Finanças conscientes. Um dia de cada vez.</p><div class="hero-actions"><button class="btn primary" data-go="challenges">Ver desafios desta semana</button><button class="btn hero-ghost" data-go="ideas">Explorar oportunidades</button></div></div><div class="hero-seal">◆ <span>EVOLUÇÃO<br>CONTÍNUA</span></div></section>';
+  }
+  function challengeOverview(){
+    const labels={body:'Corpo',mind:'Mente',spirit:'Espírito',finance:'Financeiro'};
+    return '<div class="grid challenge-mini-grid">'+['body','mind','spirit','finance'].map(p=>{
+      const x=challengeProgress(p);
+      return '<button class="challenge-mini" data-go="challenges" style="--challenge-color:var(--pillar-'+p+')"><span>'+labels[p]+'</span><b>'+x.percent+'%</b><small>'+x.done.length+'/'+x.total+' etapas concluídas</small><i class="progress"><span style="width:'+x.percent+'%"></span></i></button>';
+    }).join('')+'</div>';
+  }
+  function opportunityMini(){
+    const idea=BUSINESS_IDEAS[weekCycle()%BUSINESS_IDEAS.length];
+    return card('IDEIA PARA EXPLORAR', '<div class="eyebrow">'+esc(idea.area.toUpperCase())+'</div><h3 class="opportunity-title">'+esc(idea.title)+'</h3><p class="stat-foot">'+esc(idea.model)+'</p><button class="btn" data-go="ideas">Abrir laboratório de negócios</button>');
+  }
+
   function practiceLibraryPage(pillar){
     const list=pillar==='mind'?MENTAL_PRACTICES:SPIRIT_PRACTICES, progress=libraryProgress(), day=today();
     const cards=list.map((x,i)=>{const count=Number(progress.practiceLog?.[pillar+'-'+day+'-'+i]||0);return '<div class="list-item"><div class="grow"><strong>'+esc(x.name)+'</strong><small>'+esc(x.focus)+' · '+esc(x.time)+' · Hoje: '+count+' vez(es)</small><p class="stat-foot">'+esc(x.how)+'</p></div><button class="btn primary" data-log-practice="'+pillar+'" data-practice-index="'+i+'">Pratiquei</button></div>'}).join('');
