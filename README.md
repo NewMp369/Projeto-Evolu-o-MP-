@@ -30,12 +30,15 @@ A pasta `dist/` pode ser publicada em hospedagem estática. O build copia o shel
 - Calendário mensal e eventos por pilar.
 - Metas com prazo e progresso.
 - Diário livre e guiado.
-- Estrutura de temporadas, missões e desafios.
+- Desafios semanais rotativos para Corpo, Mente, Espírito e Financeiro; progresso e XP preservados em backup.
+- Ciclos de 30 dias para orientar evolução de longo prazo.
+- Laboratório local com 52 ideias de negócios, hipóteses de monetização e primeiros testes de validação; ideias podem virar projetos financeiros.
 - Perfil com nome verdadeiro e codinome.
 - Galeria inicial de patentes e raridades de medalhas.
 - Assistente local demonstrativo com análises simples dos registros; não é um LLM conectado.
 - Busca global, arquivamento, restauração e exclusão confirmada.
 - Temas preto/dourado, grafite e claro; cores independentes por pilar.
+- Ilustração vetorial original na Central de Comando e cache PWA atualizado para uso offline.
 - Exportação e importação JSON, IndexedDB e fila local de operações pendentes.
 - PWA e cache do shell para abrir a interface offline após a primeira visita.
 
@@ -69,3 +72,14 @@ O SQL em `supabase/migrations/` é a base inicial de isolamento por espaço pess
 - `public/manifest.webmanifest`: instalação PWA.
 - `supabase/migrations/`: base SQL inicial para futura sincronização segura.
 - `src/`: scaffold React/TypeScript inicial preservado como referência de arquitetura; a interface funcional desta entrega é o shell estático local-first sem dependências externas.
+
+
+## Novas áreas desta atualização
+
+- Tabuleiro de desafios Diamante e Mestre para Corpo, Mente, Espírito e Financeiro, com etapas e XP especial salvos localmente.
+- Biblioteca de microaprendizado com lições curtas, exercícios de aplicação e links de aprofundamento para fontes externas. O conteúdo textual essencial fica disponível offline; os links externos exigem internet.
+- Cache PWA versionado para a ilustração, telas e arquivos principais. O app mantém registros locais no IndexedDB e progresso adicional no armazenamento local do navegador.
+
+## Limites importantes de conectividade
+
+Esta versão é offline-first e não depende da internet para abrir o núcleo do aplicativo depois que os arquivos forem armazenados em cache. Ainda não há sincronização entre aparelhos, conta de usuário, banco de dados remoto ou atualização automática do conteúdo editorial. Para isso será necessária uma etapa de backend seguro, autenticação e sincronização com resolução de conflitos. O app não deve ser tratado como único backup: exporte e guarde backups periódicos fora do aparelho.
