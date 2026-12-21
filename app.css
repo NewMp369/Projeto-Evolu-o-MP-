@@ -1505,3 +1505,13 @@ button.quick-card { width:100%;color:var(--text);text-align:left; }
 .lesson-meta span:first-child {font-size:10px;color:var(--gold-bright);font-weight:700;}
 .lesson-meta span:last-child {font-size:10px;color:var(--muted);}
 .lesson-toolbar {display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:11px;}
+
+.skill-spotlight{padding:clamp(22px,4vw,38px);border:1px solid rgba(214,180,92,.35);border-radius:18px;background:linear-gradient(135deg,var(--panel),var(--gold-soft))}
+.skill-kicker{color:var(--gold);font-size:9px;font-weight:800;letter-spacing:1.5px}.skill-spotlight h2{margin:13px 0;font-size:clamp(24px,4vw,34px)}
+.skill-spotlight>p,.skill-practice p{max-width:850px;color:var(--muted);font-size:13px;line-height:1.8}
+.skill-practice{margin-top:22px;padding:17px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.skill-practice>b{color:var(--gold);font-size:9px;letter-spacing:1.2px}
+.skill-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}.skill-stats{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+.skill-roadmap{margin-top:14px}.skill-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+.skill-row{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line);min-width:0}.skill-row.current{background:var(--gold-soft);border-radius:8px;padding-left:9px;padding-right:9px}
+.skill-number{color:var(--gold);font-size:11px;font-weight:800}.skill-row strong,.skill-row small{display:block}.skill-row strong{font-size:10px}.skill-row small{margin-top:4px;color:var(--muted);font-size:9px}
+@media(max-width:760px){.skill-stats,.skill-list{grid-template-columns:1fr}.skill-spotlight{padding:20px}.skill-spotlight>p,.skill-practice p{font-size:12px}}
