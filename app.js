@@ -32,7 +32,7 @@
   function renderPage(){switch(state.page){case'overview':return dashboard();case'body':return pillarPage('body');case'mind':return pillarPage('mind');case'spirit':return pillarPage('spirit');case'finance':return pillarPage('finance');case'challenges':return weeklyChallengesPage();case'ideas':return businessIdeasPage();case'calendar':return calendarPage();case'goals':return goalsPage();case'diary':return diaryPage();case'achievements':return achievementsPage();case'assistant':return assistantPage();case'profile':return profilePage();case'archive':return archivePage();case'settings':return settingsPage();default:return dashboard()}}
   function evolutionBoard(){
     const day=(new Date().getDay()+6)%7, plan=WORKOUT_LIBRARY[day];
-    const phrase=DAILY_PHRASES[(new Date().getDate()-1)%DAILY_PHRASES.length];
+    const phrase=DAILY_PHRASES[dailyPhraseIndex()];
     const affirmations=['Sou responsável pelas minhas escolhas.','Tenho capacidade de aprender e evoluir.','Não preciso ser perfeito, preciso ser constante.','Minhas emoções não precisam controlar minhas atitudes.','Hoje posso ser melhor do que fui ontem.'];
     const affirmation=affirmations[(new Date().getDate()-1)%affirmations.length];
     const routine='<div class="list">'+
@@ -105,8 +105,49 @@
     'Não confunda pressa com progresso. Construa algo que permaneça.',
     'A melhor resposta é uma vida construída com propósito.',
     'Respeite seu processo sem negociar seus princípios.',
-    'Hoje é uma nova oportunidade de agir de acordo com quem você quer ser.'
+    'Hoje é uma nova oportunidade de agir de acordo com quem você quer ser.',
+    'Constância é continuar mesmo quando ninguém está olhando.',
+    'Escolha o que constrói seu futuro, não só o que alivia o momento.',
+    'Uma decisão consciente pode mudar o rumo de um dia inteiro.',
+    'Não confunda estar ocupado com estar avançando.',
+    'Coragem também é reconhecer limites e ajustar o caminho.',
+    'Cuide do que depende de você e solte o que não controla.',
+    'Disciplina é cumprir acordos saudáveis feitos consigo mesmo.',
+    'Aprender exige curiosidade, humildade e prática.',
+    'Pequenas ações bem escolhidas acumulam resultados duradouros.',
+    'Ouça para compreender antes de responder para vencer.',
+    'Seu caráter aparece nas escolhas que faz sem plateia.',
+    'Respire, observe e escolha sua próxima atitude.',
+    'Faça do erro uma informação, não uma identidade.',
+    'Uma meta grande precisa de um próximo passo pequeno.',
+    'Proteja sua atenção como protege seu tempo.',
+    'Ser forte também é saber pedir ajuda e aprender.',
+    'Não transforme comparação em medida do seu valor.',
+    'Respeito próprio inclui cumprir o que promete a si mesmo.',
+    'Vença a distração antes de tentar vencer o mundo.',
+    'Prosperidade começa com clareza, responsabilidade e valor entregue.',
+    'Não gaste energia tentando controlar a opinião de todos.',
+    'Seu ritmo pode ser firme sem ser apressado.',
+    'Uma rotina simples, repetida, pode superar um plano perfeito abandonado.',
+    'Reconheça o progresso sem deixar de buscar melhoria.',
+    'Transforme intenção em calendário e calendário em ação.',
+    'Seja firme com o objetivo e flexível com o método.',
+    'Não precisa resolver tudo hoje; precisa escolher bem o começo.',
+    'Quem aprende a ouvir também aprende a evoluir.',
+    'Seus hábitos diários contam a história que o futuro vai revelar.',
+    'Não negocie seus princípios por uma vitória rápida.',
+    'Use o dinheiro como ferramenta, não como medida de identidade.',
+    'Construa relações com presença, honestidade e reciprocidade.',
+    'Faça perguntas melhores antes de procurar respostas rápidas.',
+    'Recuperação faz parte do desempenho, não é tempo perdido.',
+    'Uma ideia só amadurece quando encontra a realidade.',
+    'Cuide do corpo que sustenta todos os seus projetos.',
+    'Que sua ambição caminhe junto com responsabilidade.',
+    'Clareza nasce quando você para para observar.',
+    'Não confunda um dia difícil com uma vida sem progresso.',
+    'Conquiste confiança em si por meio de pequenas entregas.'
   ];
+  function dailyPhraseIndex(){const now=new Date(),start=new Date(now.getFullYear(),0,0),day=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-start)/86400000);return (day-1)%DAILY_PHRASES.length;}
   const PHYSICAL_LIBRARY = [
     {category:'Pliometria · pernas',name:'Agachamento com salto',focus:'Potência vertical',level:'Intermediário',time:'Blocos curtos de 10–20 s',how:'Desça com controle, salte verticalmente e aterrisse silenciosamente com joelhos alinhados.',care:'Regresse para agachamento rápido sem salto se não dominar a aterrissagem.'},
     {category:'Pliometria · pernas',name:'Salto horizontal (broad jump)',focus:'Potência horizontal',level:'Intermediário',time:'Tentativas isoladas com pausa',how:'Projete o corpo à frente usando os braços; aterrisse com os dois pés e estabilize antes de repetir.',care:'Use espaço livre e pare quando a aterrissagem perder qualidade.'},
@@ -197,7 +238,12 @@
       {title:'Agilidade consciente',focus:'Pés rápidos e controle corporal',steps:['Pratique escada de agilidade em ritmo confortável.','Faça deslocamentos laterais e mudanças de direção controladas.','Finalize com mobilidade de quadril e tornozelos.']},
       {title:'Corpo completo',focus:'Força, mobilidade e equilíbrio',steps:['Faça uma sessão de corpo inteiro adaptada ao equipamento disponível.','Faça 20 minutos de mobilidade, yoga ou caminhada.','Registre peso ou medida somente se fizer sentido nesta semana.']},
       {title:'Semana de consistência',focus:'Cumprir o possível e respeitar limites',steps:['Realize duas sessões planejadas.','Faça uma atividade leve de recuperação.','Revise sono, energia e alimentação sem julgamento.']},
-      {title:'Qualidade acima do volume',focus:'Execução precisa e recuperação',steps:['Escolha poucos exercícios e execute com técnica.','Pratique mobilidade e estabilidade do tronco.','Identifique um ajuste para a próxima semana.']}
+      {title:'Qualidade acima do volume',focus:'Execução precisa e recuperação',steps:['Escolha poucos exercícios e execute com técnica.','Pratique mobilidade e estabilidade do tronco.','Identifique um ajuste para a próxima semana.']},
+      {title:'Equilíbrio e estabilidade',focus:'Controle corporal antes da velocidade',steps:['Pratique equilíbrio unilateral com apoio por perto.','Faça movimentos de estabilidade do tronco.','Registre uma percepção sobre controle e postura.']},
+      {title:'Precisão nos fundamentos',focus:'Técnica de luta e deslocamento',steps:['Faça shadowboxing técnico em ritmo controlado.','Pratique guarda, retorno e deslocamentos.','Revise um fundamento que deseja melhorar.']},
+      {title:'Condicionamento progressivo',focus:'Esforço sustentável',steps:['Escolha uma atividade aeróbica confortável.','Faça intervalos moderados sem buscar exaustão.','Observe como ficou sua recuperação no dia seguinte.']},
+      {title:'Mobilidade sem pressa',focus:'Amplitude confortável e consistência',steps:['Faça mobilidade de quadril e tornozelos.','Trabalhe ombros e coluna torácica com controle.','Registre uma região que merece atenção.']},
+      {title:'Resistência de força',focus:'Manter boa execução ao longo da sessão',steps:['Faça uma sessão de força com volume moderado.','Mantenha algumas repetições possíveis antes da falha.','Finalize com desaceleração e recuperação.']}
     ],
     mind: [
       {title:'Atenção treinada',focus:'Concentração no que importa',steps:['Faça uma sessão de leitura profunda sem notificações.','Pratique recordação ativa de um conteúdo estudado.','Escolha três prioridades realistas para um dia.']},
@@ -207,7 +253,12 @@
       {title:'Memória ativa',focus:'Lembrar, relacionar e revisar',steps:['Faça recordação ativa de um estudo anterior.','Crie cinco perguntas sobre o conteúdo aprendido.','Revise as respostas após algumas horas.']},
       {title:'Autoconhecimento',focus:'Entender padrões sem se condenar',steps:['Escreva uma reflexão honesta no diário.','Identifique um padrão que deseja mudar.','Escolha uma ação pequena para testar durante a semana.']},
       {title:'Comunicação consciente',focus:'Escuta, clareza e respeito',steps:['Em uma conversa, escute sem interromper.','Organize uma ideia difícil em três pontos simples.','Reflita sobre uma conversa e o que poderia melhorar.']},
-      {title:'Semana do foco',focus:'Atenção como recurso valioso',steps:['Defina um horário curto para estudar.','Afaste uma distração durante uma tarefa importante.','Conclua uma tarefa que vinha sendo adiada.']}
+      {title:'Semana do foco',focus:'Atenção como recurso valioso',steps:['Defina um horário curto para estudar.','Afaste uma distração durante uma tarefa importante.','Conclua uma tarefa que vinha sendo adiada.']},
+      {title:'Pensamento investigativo',focus:'Questionar antes de concluir',steps:['Escolha uma afirmação e procure evidências a favor e contra.','Diferencie fato, interpretação e opinião.','Anote o que faria você mudar de ideia.']},
+      {title:'Decisões melhores',focus:'Reduzir impulsividade',steps:['Escreva uma decisão que está adiando.','Compare opções, riscos e consequências prováveis.','Defina um próximo passo reversível e seguro.']},
+      {title:'Criatividade aplicada',focus:'Gerar opções e testar ideias',steps:['Liste dez soluções possíveis para um problema real.','Escolha uma opção simples para prototipar.','Peça feedback a uma pessoa que conheça o problema.']},
+      {title:'Nova habilidade',focus:'Aprender um pouco todos os dias',steps:['Escolha uma habilidade útil para seus objetivos.','Pratique por 20 minutos com foco total.','Registre o que conseguiu fazer sem ajuda.']},
+      {title:'Semana da leitura',focus:'Expandir repertório com intenção',steps:['Leia um capítulo ou texto de qualidade.','Resuma as ideias principais com suas palavras.','Aplique uma ideia em uma conversa ou tarefa.']}
     ],
     spirit: [
       {title:'Gratidão presente',focus:'Reconhecer o que sustenta sua caminhada',steps:['Faça sua oração breve de abertura e gratidão.','Registre três coisas concretas pelas quais agradece.','Demonstre gratidão a alguém com uma atitude.']},
@@ -217,7 +268,12 @@
       {title:'Perdão com limites',focus:'Soltar o peso sem abandonar sua segurança',steps:['Reflita sobre algo que ainda pesa emocionalmente.','Escreva quais limites saudáveis precisam ser respeitados.','Escolha um passo seguro em direção à paz.']},
       {title:'Conexão e compaixão',focus:'Cultivar relações e cuidado',steps:['Reserve um momento de oração por pessoas queridas.','Faça um gesto concreto de ajuda ou respeito.','Pratique uma conversa com escuta e presença.']},
       {title:'Noite de reflexão',focus:'Encerrar o dia com consciência',steps:['Reserve dez minutos para reflexão noturna.','Faça sua oração ou leitura espiritual.','Anote um aprendizado e uma intenção para amanhã.']},
-      {title:'Esperança e recomeço',focus:'Continuar com humildade e coragem',steps:['Reconheça uma dificuldade sem se definir por ela.','Faça uma pausa de respiração natural e presença.','Escolha um próximo passo possível e agradeça pela oportunidade.']}
+      {title:'Esperança e recomeço',focus:'Continuar com humildade e coragem',steps:['Reconheça uma dificuldade sem se definir por ela.','Faça uma pausa de respiração natural e presença.','Escolha um próximo passo possível e agradeça pela oportunidade.']},
+      {title:'Cuidado com o próximo',focus:'Transformar valores em serviço',steps:['Identifique uma necessidade real de alguém.','Ofereça ajuda respeitando os limites da pessoa.','Reflita sobre o que aprendeu com o gesto.']},
+      {title:'Contato com a natureza',focus:'Atenção e contemplação',steps:['Passe alguns minutos ao ar livre, com segurança.','Observe o ambiente sem celular.','Registre algo simples que despertou gratidão.']},
+      {title:'Humildade e aprendizado',focus:'Reconhecer o que ainda pode crescer',steps:['Reconheça uma situação em que poderia ter escutado melhor.','Faça uma oração ou reflexão por sabedoria.','Escolha uma atitude concreta de reparação, se necessária.']},
+      {title:'Intenção da manhã',focus:'Começar o dia com propósito',steps:['Faça sua oração de abertura e gratidão.','Defina uma intenção alinhada aos seus valores.','Revise à noite como viveu essa intenção.']},
+      {title:'Paz no encerramento',focus:'Soltar o dia e preparar o amanhã',steps:['Desligue telas por alguns minutos antes de dormir.','Faça sua reflexão e oração noturna.','Anote uma preocupação e um próximo passo possível.']}
     ],
     finance: [
       {title:'Visão do dinheiro',focus:'Saber o que entra, sai e permanece',steps:['Cadastre ou revise suas contas e carteiras.','Registre as movimentações dos últimos dias.','Confira o fluxo do mês e identifique uma despesa ajustável.']},
@@ -227,7 +283,12 @@
       {title:'Capital e oportunidades',focus:'Construir margem para crescer',steps:['Revise capital disponível sem contar valores incertos.','Escolha uma ideia de negócio para validar sem investimento alto.','Calcule custo, preço e margem antes de executar.']},
       {title:'Contas organizadas',focus:'Evitar saldo duplicado ou confuso',steps:['Confira o saldo inicial de uma conta.','Registre corretamente uma transferência interna.','Verifique se a transferência não foi lançada como receita ou despesa.']},
       {title:'Proteção financeira',focus:'Criar estabilidade',steps:['Revise os próximos vencimentos.','Defina uma meta de reserva compatível com sua realidade.','Anote um risco financeiro e uma forma de reduzi-lo.']},
-      {title:'Revisão de negócios',focus:'Medir resultado e próximo passo',steps:['Revise entradas e custos de um negócio.','Identifique uma tarefa que aumenta valor para o cliente.','Defina um teste pequeno para a próxima semana.']}
+      {title:'Revisão de negócios',focus:'Medir resultado e próximo passo',steps:['Revise entradas e custos de um negócio.','Identifique uma tarefa que aumenta valor para o cliente.','Defina um teste pequeno para a próxima semana.']},
+      {title:'Preço e margem',focus:'Entender o resultado real',steps:['Escolha um produto ou serviço e liste custos diretos.','Calcule o preço e a margem antes de oferecer.','Compare com o valor percebido pelo cliente.']},
+      {title:'Custo sob observação',focus:'Encontrar vazamentos pequenos',steps:['Revise despesas variáveis da semana.','Identifique um custo que pode ser reduzido sem prejudicar qualidade.','Registre a economia real, se houver.']},
+      {title:'Fluxo de caixa',focus:'Antecipar entradas e compromissos',steps:['Liste vencimentos e recebimentos dos próximos 30 dias.','Marque quais valores são confirmados e quais são apenas previstos.','Defina uma ação para evitar um aperto de caixa.']},
+      {title:'Reserva e proteção',focus:'Construir segurança progressivamente',steps:['Revise quanto existe de dinheiro realmente disponível.','Defina uma meta pequena de reserva.','Separe necessidade, desejo e investimento antes de gastar.']},
+      {title:'Validar uma oportunidade',focus:'Testar demanda antes de investir',steps:['Escolha uma ideia do Laboratório de Negócios.','Converse com potenciais clientes e registre objeções.','Decida se vale testar, ajustar ou abandonar a hipótese.']}
     ]
   };
   const BUSINESS_IDEAS = [
@@ -246,7 +307,44 @@
     {title:'Newsletter de IA para negócios locais',area:'IA e educação',model:'Assinatura ou patrocínio futuro, com conteúdo prático e exemplos testados.',test:'Envie quatro edições gratuitas para um nicho e pergunte quais dicas foram realmente aplicadas.',difficulty:'Baixa',angle:'Mídia de nicho'},
     {title:'Pacote de presença digital para prestadores',area:'Marketing local',model:'Página simples, perfil comercial, fotos e formulário de orçamento.',test:'Monte uma demonstração para um único profissional e venda a implantação com escopo fechado.',difficulty:'Média',angle:'Serviço de implantação'},
     {title:'Painel simples de custos por obra',area:'Construção e gestão',model:'Modelo de acompanhamento por etapa, equipe e material.',test:'Crie um protótipo com dados fictícios e valide os campos com duas pequenas empresas antes de inserir dados reais.',difficulty:'Média',angle:'Ferramenta B2B'},
-    {title:'Clube de ofertas de cursos e ferramentas',area:'Comunidade e curadoria',model:'Curadoria com links afiliados claramente identificados e conteúdo próprio.',test:'Crie uma lista semanal gratuita, meça abertura e interesse e só depois avalie monetização.',difficulty:'Baixa',angle:'Comunidade'}
+    {title:'Clube de ofertas de cursos e ferramentas',area:'Comunidade e curadoria',model:'Curadoria com links afiliados claramente identificados e conteúdo próprio.',test:'Crie uma lista semanal gratuita, meça abertura e interesse e só depois avalie monetização.',difficulty:'Baixa',angle:'Comunidade'},
+    {title:'Agenda e cobrança para prestadores',area:'Gestão de serviços',model:'Configuração de agenda, lembretes e acompanhamento de pagamentos.',test:'Mapeie como cinco prestadores controlam compromissos e inadimplência e monte um protótipo simples.',difficulty:'Baixa',angle:'Implantação recorrente'},
+    {title:'Modelo digital de ordem de serviço',area:'Manutenção',model:'Venda de fichas editáveis com personalização para pequenas equipes.',test:'Peça a três equipes que mostrem como registram serviços e teste um modelo mínimo.',difficulty:'Baixa',angle:'Produto digital'},
+    {title:'Lembretes de orçamentos em aberto',area:'Vendas B2B',model:'Serviço de organização e follow-up de propostas para pequenos negócios.',test:'Ofereça acompanhamento manual por uma semana e meça quantos clientes respondem.',difficulty:'Baixa',angle:'Serviço mensal'},
+    {title:'Inventário de ferramentas por equipe',area:'Construção e indústria',model:'Cadastro e controle de retirada, devolução e manutenção de ferramentas.',test:'Faça uma planilha piloto com uma equipe e descubra quais perdas ou atrasos ela ajuda a evitar.',difficulty:'Média',angle:'Ferramenta B2B'},
+    {title:'Relatório de manutenção para condomínios',area:'Serviços prediais',model:'Visitas programadas e relatórios organizados, respeitando escopo técnico e habilitações.',test:'Converse com três síndicos para entender falhas de comunicação e testar um relatório demonstrativo.',difficulty:'Média',angle:'Receita recorrente'},
+    {title:'Página de orçamento para prestadores',area:'Marketing local',model:'Página simples com serviços, fotos, área atendida e formulário de contato.',test:'Crie um exemplo para um prestador e tente gerar os primeiros contatos antes de padronizar a oferta.',difficulty:'Baixa',angle:'Serviço digital'},
+    {title:'Cardápio digital para pequenos restaurantes',area:'Comércio local',model:'Implantação de cardápio digital e manutenção de preços e itens.',test:'Monte um cardápio de demonstração e teste com um restaurante de bairro.',difficulty:'Baixa',angle:'Implantação'},
+    {title:'Organização do Perfil da Empresa no Google',area:'Marketing local',model:'Serviço de atualização de informações, fotos, horários e respostas.',test:'Audite gratuitamente três perfis públicos e ofereça uma melhoria mensurável a um negócio.',difficulty:'Baixa',angle:'Serviço local'},
+    {title:'Pacote de fotos para imóveis e comércios',area:'Conteúdo visual',model:'Sessões de fotos simples e entrega organizada para anúncios e catálogos.',test:'Monte um portfólio de cinco exemplos com autorização e apresente a imobiliárias ou lojas.',difficulty:'Média',angle:'Serviço por pacote'},
+    {title:'Modelos de fluxo de caixa para autônomos',area:'Finanças para pequenos negócios',model:'Planilha de entradas, custos, vencimentos e previsão simples.',test:'Valide a planilha com três autônomos e descubra quais campos realmente usam.',difficulty:'Baixa',angle:'Produto digital'},
+    {title:'Clube de aprendizagem para profissionais',area:'Educação e comunidade',model:'Comunidade paga com encontros e materiais práticos de um nicho.',test:'Faça dois encontros gratuitos com um grupo pequeno e avalie interesse em continuidade.',difficulty:'Média',angle:'Assinatura'},
+    {title:'Pacote de prompts testados para lojas',area:'IA aplicada',model:'Coleção de instruções e modelos para descrição de produtos, atendimento e conteúdo.',test:'Teste dez prompts com uma loja real e registre o tempo economizado e a qualidade das respostas.',difficulty:'Baixa',angle:'Produto digital'},
+    {title:'Calendário editorial por nicho',area:'Marketing digital',model:'Calendário mensal personalizável com ideias e roteiros de conteúdo.',test:'Produza um calendário para um único segmento e valide com dois negócios.',difficulty:'Baixa',angle:'Produto digital'},
+    {title:'Gestão simples de estoque para microlojas',area:'Comércio e operação',model:'Implantação de controle de estoque com alertas manuais de reposição.',test:'Acompanhe dez produtos em uma loja piloto e compare divergências e rupturas.',difficulty:'Média',angle:'Implantação'},
+    {title:'Comparador de propostas de fornecedores',area:'Compras e suprimentos',model:'Serviço de organização de cotações, prazos e condições em um quadro comparativo.',test:'Compare três cotações de um cliente com autorização e avalie se a organização melhora a decisão.',difficulty:'Baixa',angle:'Serviço B2B'},
+    {title:'Treinamento introdutório de ferramentas digitais',area:'Educação profissional',model:'Aulas curtas sobre planilhas, agenda, formulários e organização digital.',test:'Ofereça uma aula piloto para um grupo de profissionais e recolha dúvidas e avaliações.',difficulty:'Baixa',angle:'Aula ou curso'},
+    {title:'Produção de manuais rápidos para empresas',area:'Documentação',model:'Criação de guias internos com processos fornecidos e aprovados pelo cliente.',test:'Documente um processo simples com autorização e valide se a equipe consegue segui-lo.',difficulty:'Média',angle:'Serviço B2B'},
+    {title:'Organização de arquivos de pequenas empresas',area:'Produtividade',model:'Padronização de pastas, nomes e backups com orientação de uso.',test:'Faça um diagnóstico de organização e proponha um piloto para um tipo de documento.',difficulty:'Baixa',angle:'Implantação'},
+    {title:'Serviço de cadastro de produtos em marketplaces',area:'E-commerce',model:'Cadastro, descrição e organização de catálogo para lojistas.',test:'Cadastre cinco itens para um vendedor piloto e meça o tempo e as correções necessárias.',difficulty:'Baixa',angle:'Serviço por lote'},
+    {title:'Revisão de anúncios de serviços locais',area:'Vendas locais',model:'Melhoria de textos, fotos e chamadas para orçamento.',test:'Reescreva três anúncios de um nicho e compare a qualidade dos contatos recebidos.',difficulty:'Baixa',angle:'Serviço'},
+    {title:'Assinatura de modelos atualizados',area:'Produtos digitais',model:'Acesso mensal a modelos, checklists e atualizações de um nicho específico.',test:'Venda uma primeira edição única antes de criar compromisso recorrente.',difficulty:'Média',angle:'Assinatura digital'},
+    {title:'Banco de fornecedores de materiais',area:'Construção e suprimentos',model:'Lista verificada de fornecedores por região, especialidade e contato.',test:'Valide uma cidade e uma categoria com profissionais que compram esses materiais toda semana.',difficulty:'Média',angle:'Diretório'},
+    {title:'Organização de agenda de equipes externas',area:'Operações',model:'Planejamento de visitas, endereços e confirmação com clientes.',test:'Gerencie manualmente uma pequena rota por alguns dias e meça atrasos evitados.',difficulty:'Média',angle:'Serviço de gestão'},
+    {title:'Clipes de treinamento interno',area:'Vídeo e documentação',model:'Transformação de processos do cliente em vídeos curtos de orientação.',test:'Produza um vídeo piloto com autorização e valide compreensão com a equipe.',difficulty:'Média',angle:'Serviço B2B'},
+    {title:'Pacote de identidade visual simples',area:'Design para negócios',model:'Kit de cores, fontes, capas e modelos reutilizáveis para pequenos negócios.',test:'Crie uma amostra para um nicho e valide se os clientes querem personalização.',difficulty:'Baixa',angle:'Produto e serviço'},
+    {title:'Gestão de avaliações e reputação local',area:'Marketing local',model:'Organização de pedidos de avaliação e respostas profissionais para negócios.',test:'Analise como três empresas respondem a avaliações e proponha uma rotina simples.',difficulty:'Baixa',angle:'Serviço mensal'},
+    {title:'Clube de manutenção residencial preventiva',area:'Serviços residenciais',model:'Planos de visitas e lembretes de manutenção dentro do escopo profissional aplicável.',test:'Converse com moradores e teste uma visita avulsa antes de oferecer assinatura.',difficulty:'Média',angle:'Recorrência'},
+    {title:'Loja online de kits de organização',area:'E-commerce de nicho',model:'Kits físicos pequenos para organizar ferramentas, cabos ou materiais.',test:'Valide procura com pré-venda ou lote reduzido antes de manter estoque.',difficulty:'Média',angle:'Produto físico'},
+    {title:'Revenda especializada sob encomenda',area:'Comércio de nicho',model:'Curadoria e intermediação de produtos específicos sem estoque amplo inicial.',test:'Escolha uma categoria e valide pedidos com fornecedores e prazos confirmados.',difficulty:'Média',angle:'Venda sob demanda'},
+    {title:'Assinatura de conteúdo para síndicos',area:'Condomínios',model:'Boletim mensal com modelos de comunicados, rotinas administrativas e organização.',test:'Envie uma edição gratuita para síndicos e pergunte quais materiais economizam tempo.',difficulty:'Baixa',angle:'Assinatura'},
+    {title:'Sistema de checklist de entrega de obra',area:'Construção',model:'Modelo digital para registrar pendências, fotos e responsáveis por etapa.',test:'Teste um checklist com uma obra piloto e valide clareza e facilidade de uso.',difficulty:'Média',angle:'Ferramenta B2B'},
+    {title:'Planejamento de compras para pequenas equipes',area:'Operações e suprimentos',model:'Organização semanal de materiais necessários e pedidos pendentes.',test:'Mapeie um fluxo de compra e teste uma lista de reposição simples com uma equipe.',difficulty:'Baixa',angle:'Serviço'},
+    {title:'Canal educativo de ferramentas e manutenção',area:'Conteúdo digital',model:'Conteúdo patrocinado e afiliados com transparência sobre comissões.',test:'Publique oito conteúdos focados em dúvidas reais e acompanhe retenção e perguntas.',difficulty:'Baixa',angle:'Mídia de nicho'},
+    {title:'Pacote de templates para propostas comerciais',area:'Vendas B2B',model:'Modelos editáveis de proposta, escopo, prazo e acompanhamento.',test:'Peça feedback de cinco prestadores que enviam orçamentos toda semana.',difficulty:'Baixa',angle:'Produto digital'},
+    {title:'Implantação de formulários de atendimento',area:'Automação simples',model:'Formulário de entrada de pedidos conectado a uma planilha organizada.',test:'Escolha um fluxo com retrabalho e teste a coleta estruturada com poucos clientes.',difficulty:'Baixa',angle:'Implantação'},
+    {title:'Serviço de edição de aulas e cursos',area:'Educação digital',model:'Edição, legendas e organização de materiais para especialistas.',test:'Edite uma aula de demonstração e ofereça um pacote piloto a um instrutor.',difficulty:'Média',angle:'Serviço por projeto'},
+    {title:'Clube local de networking profissional',area:'Comunidade',model:'Encontros temáticos e diretório de contatos com patrocínio futuro.',test:'Organize um encontro pequeno com inscrição simbólica e avalie a recorrência.',difficulty:'Média',angle:'Eventos'}
   ];
   function evolutionData(){
     try{
@@ -333,7 +431,7 @@
   }
   function saveLibraryProgress(data){localStorage.setItem('pe2-library-progress',JSON.stringify(data))}
   function mentalLibraryPage(){
-    const progress=libraryProgress(), day=today(), phrase=DAILY_PHRASES[(new Date(day+'T12:00:00').getDate()-1)%DAILY_PHRASES.length];
+    const progress=libraryProgress(), day=today(), phrase=DAILY_PHRASES[dailyPhraseIndex()];
     const mantraCards=MENTAL_MANTRAS.map((m,i)=>{
       const key=day+'-'+i, count=Number(progress.mantras?.[key]||0), done=count>=3;
       return '<div class="list-item"><div class="grow"><strong>'+esc(m)+'</strong><small>'+count+'/3 repetições hoje · '+(done?'Prática diária concluída':'Repita com atenção e intenção')+'</small></div><button class="btn '+(done?'':'primary')+'" data-repeat-mantra="'+i+'">'+(done?'Repetir novamente':'+1 repetição')+'</button></div>';
