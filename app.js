@@ -454,8 +454,8 @@
     {area:'Negócios',title:'Margem não é faturamento',body:'Faturamento é o total vendido. Margem considera custos e despesas. Um negócio pode vender bastante e ainda ter pouco caixa ou prejuízo.',action:'Pegue uma venda e desconte materiais, taxas, entrega e outros custos diretos para estimar a margem.',source:'Sebrae · Finanças',url:'https://sebrae.com.br/sites/PortalSebrae/temas/financas'}
   ];
   function microLearningPage(){
-    const areas=['Todos',...new Set(MICRO_LESSONS.map(x=>x.area))];
-    const cards=MICRO_LESSONS.map((l,i)=>'<article class="lesson-card"><div class="lesson-meta"><span>'+esc(l.area)+'</span><span>2–3 min</span></div><h3>'+esc(l.title)+'</h3><p>'+esc(l.body)+'</p><div class="idea-test"><b>Coloque em prática</b><br>'+esc(l.action)+'</div><small class="stat-foot">Fonte para aprofundar: <a href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer">'+esc(l.source)+'</a></small><button class="btn" data-lesson-done="'+i+'">Marcar como aprendido</button></article>').join('');
+    const learned=evolutionData().lessonProgress||{};
+    const cards=MICRO_LESSONS.map((l,i)=>'<article class="lesson-card"><div class="lesson-meta"><span>'+esc(l.area)+'</span><span>2–3 min</span></div><h3>'+esc(l.title)+'</h3><p>'+esc(l.body)+'</p><div class="idea-test"><b>Coloque em prática</b><br>'+esc(l.action)+'</div><small class="stat-foot">Fonte para aprofundar: <a href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer">'+esc(l.source)+'</a></small><button class="btn '+(learned[i]?'primary':'')+'" data-lesson-done="'+i+'">'+(learned[i]?'✓ Aprendido':'Marcar como aprendido')+'</button></article>').join('');
     return head('Aprenda em 2–3 minutos','Pílulas curtas para aprender um conceito, aplicar uma ação e aprofundar em fontes externas. O texto essencial funciona offline; os links precisam de internet.')+
       '<div class="lesson-toolbar"><b>'+MICRO_LESSONS.length+' lições curtas</b><span>Corpo · Mente · Espírito · Finanças · IA · Marketing</span></div><div class="grid lesson-grid">'+cards+'</div>';
   }
