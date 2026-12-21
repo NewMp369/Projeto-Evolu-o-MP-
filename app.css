@@ -1490,3 +1490,18 @@ button.quick-card { width:100%;color:var(--text);text-align:left; }
 .budget-row-head small {display:block;margin-top:4px;color:var(--muted);font-size:9px;}
 .budget-row-head strong {color:var(--gold-bright);font-size:12px;}
 @media (max-width:600px) {.rank-current {align-items:flex-start;flex-direction:column;gap:8px;}.rank-next {text-align:left;}}
+
+.elite-card {position:relative;overflow:hidden;border:1px solid rgba(214,180,92,.38);}
+.elite-card:before {content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#b8bec9,#f2d98f,#b8bec9);}
+.master-card:before {background:linear-gradient(90deg,#9e9e9e,#fff1b6,#9e9e9e);}
+.elite-top,.lesson-meta {display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;}
+.elite-care {margin-top:14px;padding:12px;border-radius:10px;background:var(--bg-soft);color:var(--muted);font-size:11px;line-height:1.6;}
+.lesson-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px;}
+.lesson-card {padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);display:flex;flex-direction:column;gap:10px;}
+.lesson-card h3 {margin:0;font-size:15px;}
+.lesson-card p {margin:0;color:var(--muted);font-size:12px;line-height:1.65;}
+.lesson-card .stat-foot {margin-top:auto;}
+.lesson-card a {color:var(--gold-bright);text-decoration:underline;}
+.lesson-meta span:first-child {font-size:10px;color:var(--gold-bright);font-weight:700;}
+.lesson-meta span:last-child {font-size:10px;color:var(--muted);}
+.lesson-toolbar {display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:11px;}
