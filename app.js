@@ -58,7 +58,6 @@
       expense=fin.filter(r=>r.payload.kind==='Despesa').reduce((s,r)=>s+Number(r.payload.amount||0),0),
       business=active('finance').filter(r=>r.type==='business').length;
     return head('Central de Comando','Sua visão de longo prazo. Um painel para orientar o próximo passo em cada área da vida.', '<button class="btn primary" data-action="create">＋ Novo registro</button>')+
-      lifestyleHero()+
       '<div class="grid stats">'+
       '<div class="card"><div class="stat-label">REGISTROS ATIVOS</div><div class="stat-value">'+records.length+'</div><div class="stat-foot">Histórico deste aparelho</div></div>'+
       '<div class="card"><div class="stat-label">METAS EM ANDAMENTO</div><div class="stat-value">'+goals.length+'</div><div class="stat-foot">Objetivos acompanhados</div></div>'+
@@ -394,7 +393,7 @@
     }
     if(t.dataset.saveIdea!==undefined){
       const index=Number(t.dataset.saveIdea),idea=BUSINESS_IDEAS[index];if(!idea)return;
-      const data=evolutionData();data.savedIdeas=Array.from(new Set([...(data.savedIdeas||[]),index]));saveEvolutionData(data);
+      const data=evolutionData();if((data.savedIdeas||[]).includes(index)){toast('Esta ideia já está na sua lista.');return;}data.savedIdeas=Array.from(new Set([...(data.savedIdeas||[]),index]));saveEvolutionData(data);
       await save('business','finance',{title:idea.title,status:'Pesquisa',amount:0,notes:'Área: '+idea.area+'\nModelo: '+idea.model+'\nPrimeiro teste: '+idea.test+'\nDificuldade estimada: '+idea.difficulty+'. Validar procura, custos e regras aplicáveis antes de investir.'});
       toast('Projeto criado no Financeiro. Comece pela validação.');
       navigate('finance');return;
