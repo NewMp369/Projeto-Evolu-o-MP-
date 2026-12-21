@@ -30,12 +30,15 @@ A pasta `dist/` pode ser publicada em hospedagem estática. O build copia o shel
 - Calendário mensal e eventos por pilar.
 - Metas com prazo e progresso.
 - Diário livre e guiado.
-- Estrutura de temporadas, missões e desafios.
+- Desafios semanais rotativos para Corpo, Mente, Espírito e Financeiro; progresso e XP preservados em backup.
+- Ciclos de 30 dias para orientar evolução de longo prazo.
+- Laboratório local com 16 ideias de negócios, hipóteses de monetização e primeiros testes de validação; ideias podem virar projetos financeiros.
 - Perfil com nome verdadeiro e codinome.
 - Galeria inicial de patentes e raridades de medalhas.
 - Assistente local demonstrativo com análises simples dos registros; não é um LLM conectado.
 - Busca global, arquivamento, restauração e exclusão confirmada.
 - Temas preto/dourado, grafite e claro; cores independentes por pilar.
+- Ilustração vetorial original na Central de Comando e cache PWA atualizado para uso offline.
 - Exportação e importação JSON, IndexedDB e fila local de operações pendentes.
 - PWA e cache do shell para abrir a interface offline após a primeira visita.
 
