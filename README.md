@@ -32,7 +32,7 @@ A pasta `dist/` pode ser publicada em hospedagem estática. O build copia o shel
 - Diário livre e guiado.
 - Desafios semanais rotativos para Corpo, Mente, Espírito e Financeiro; progresso e XP preservados em backup.
 - Ciclos de 30 dias para orientar evolução de longo prazo.
-- Laboratório local com 16 ideias de negócios, hipóteses de monetização e primeiros testes de validação; ideias podem virar projetos financeiros.
+- Laboratório local com 52 ideias de negócios, hipóteses de monetização e primeiros testes de validação; ideias podem virar projetos financeiros.
 - Perfil com nome verdadeiro e codinome.
 - Galeria inicial de patentes e raridades de medalhas.
 - Assistente local demonstrativo com análises simples dos registros; não é um LLM conectado.
