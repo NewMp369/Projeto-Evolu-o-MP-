@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [reparo-dashboard-seguro]
+    branches: [main, reparo-dashboard-seguro]
 
 jobs:
   syntax:
