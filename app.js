@@ -674,7 +674,7 @@
         e.preventDefault();const fd=new FormData(e.target),q=String(fd.get('question')||'').trim(),pillar=String(fd.get('pillar')||'geral'),result=$('#assistant-result');if(!q)return;
         const submit=e.target.querySelector('button[type="submit"]');if(submit){submit.disabled=true;submit.textContent='Pensando…';}
         if(result)result.innerHTML='<div class="assistant-bubble">O Assistente Inteligente está analisando sua pergunta…</div>';
-        try{const answer=await askEvolutionAI(q,pillar);if(result)result.innerHTML='<div class="assistant-bubble"><b>Assistente Evolução</b><br>'+esc(answer).replace(/\\n/g,'<br>')+'</div>';e.target.elements.question.value='';}
+        try{const answer=await askEvolutionAI(q,pillar);if(result)result.innerHTML='<div class="assistant-bubble"><b>Assistente Evolução</b><br>'+esc(answer).replace(/\n/g,'<br>')+'</div>';e.target.elements.question.value='';}
         catch(err){if(result)result.innerHTML='<div class="assistant-bubble">'+esc(err.message)+'</div>';}
         finally{if(submit){submit.disabled=false;submit.textContent='Enviar para a IA';}}
         return;
