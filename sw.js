@@ -1,4 +1,4 @@
-const CACHE_NAME = 'projeto-evolucao-shell-v8';
+const CACHE_NAME = 'projeto-evolucao-shell-v9';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './app.js', './app.css', './assets/evolucao-hero.svg'];
 
 self.addEventListener('install', event => {
