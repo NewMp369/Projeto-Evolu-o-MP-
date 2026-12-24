@@ -1532,3 +1532,18 @@ html { zoom: var(--app-zoom, 1); }
 .practice-entry .grow{min-width:0}
 .practice-last{display:block;margin-top:5px;color:var(--muted);font-size:10px}
 @media(max-width:560px){.practice-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.practice-entry{align-items:flex-start;flex-wrap:wrap}.practice-entry .btn{margin-left:auto}}
+
+/* Metas recorrentes e histórico de constância */
+.goal-track-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));margin:14px 0}
+.goal-track-card{min-width:0}
+.goal-track-card .card-title{align-items:flex-start}
+.goal-track-card .card-title h3{margin:0 0 5px;font-size:16px}
+.goal-track-card .card-title small,.goal-track-foot{color:var(--muted);font-size:11px}
+.goal-track-numbers{display:flex;align-items:baseline;gap:8px;margin:16px 0 8px}
+.goal-track-numbers strong{font-size:25px;color:var(--gold)}
+.goal-track-numbers span{font-size:11px;color:var(--muted);flex:1}
+.goal-track-numbers b{font-size:15px}
+.goal-track-card .progress{height:9px;margin:8px 0}
+.goal-track-foot,.goal-track-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:wrap}
+.calendar-goal-mark{display:block;color:var(--gold);font-size:9px;line-height:1.2;margin:3px 0}
+@media(max-width:560px){.goal-track-grid{grid-template-columns:1fr}.goal-track-actions .btn{flex:1}}
