@@ -544,7 +544,7 @@
     const summary=practiceEventSummary(events);
     const cards=list.map((x,i)=>{
       const key=pillar+'-'+day+'-'+i, count=Number(progress.practiceLog?.[key]||0);
-      const itemEvents=events.filter(e=>e.index===i), week=itemEvents.filter(e=>{const d=new Date(e.createdAt);return Number.isFinite(d.getTime())&&Date.now()-d.getTime()<7*864e5&&d.getTime()<=Date.now();}).length;
+      const itemEvents=events.filter(e=>e.index===i&&e.kind==='guided-practice'), week=itemEvents.filter(e=>{const d=new Date(e.createdAt);return Number.isFinite(d.getTime())&&Date.now()-d.getTime()<7*864e5&&d.getTime()<=Date.now();}).length;
       const last=itemEvents.slice().sort((a,b)=>b.createdAt.localeCompare(a.createdAt))[0];
       return '<div class="list-item practice-entry"><div class="grow"><strong>'+esc(x.name)+'</strong><small>'+esc(x.focus)+' · '+esc(x.time)+' · Hoje: '+count+' vez(es) · Semana: '+week+'</small><p class="stat-foot">'+esc(x.how)+'</p><small class="practice-last">'+(last?'Última prática: '+new Date(last.createdAt).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'Ainda sem histórico registrado')+'</small></div><button class="btn primary" data-log-practice="'+pillar+'" data-practice-index="'+i+'">Pratiquei</button></div>';
     }).join('');
