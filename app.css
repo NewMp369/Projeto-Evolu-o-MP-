@@ -1515,3 +1515,13 @@ button.quick-card { width:100%;color:var(--text);text-align:left; }
 .skill-row{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line);min-width:0}.skill-row.current{background:var(--gold-soft);border-radius:8px;padding-left:9px;padding-right:9px}
 .skill-number{color:var(--gold);font-size:11px;font-weight:800}.skill-row strong,.skill-row small{display:block}.skill-row strong{font-size:10px}.skill-row small{margin-top:4px;color:var(--muted);font-size:9px}
 @media(max-width:760px){.skill-stats,.skill-list{grid-template-columns:1fr}.skill-spotlight{padding:20px}.skill-spotlight>p,.skill-practice p{font-size:12px}}
+
+/* Ajuste global de leitura */
+html { zoom: var(--app-zoom, 1); }
+.workout-guide { padding:13px 14px; border:1px solid var(--line); border-radius:11px; background:var(--bg-soft); margin:9px 0; }
+.workout-guide summary { display:grid; gap:5px; cursor:pointer; list-style-position:inside; }
+.workout-guide summary strong { font-size:12px; }
+.workout-guide summary small { color:var(--muted); font-size:10px; }
+.workout-guide-body { padding:12px 2px 2px; color:var(--muted); font-size:11px; line-height:1.7; }
+.workout-guide-body p { margin:8px 0; }
+.workout-guide-body b { color:var(--text); }
