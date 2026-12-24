@@ -1525,3 +1525,10 @@ html { zoom: var(--app-zoom, 1); }
 .workout-guide-body { padding:12px 2px 2px; color:var(--muted); font-size:11px; line-height:1.7; }
 .workout-guide-body p { margin:8px 0; }
 .workout-guide-body b { color:var(--text); }
+
+/* Acompanhamento unificado de práticas */
+.practice-stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0 16px}
+.practice-entry{align-items:center;gap:14px}
+.practice-entry .grow{min-width:0}
+.practice-last{display:block;margin-top:5px;color:var(--muted);font-size:10px}
+@media(max-width:560px){.practice-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.practice-entry{align-items:flex-start;flex-wrap:wrap}.practice-entry .btn{margin-left:auto}}
